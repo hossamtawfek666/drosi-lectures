@@ -64,7 +64,7 @@
                 var section = document.getElementById('s-' + target);
                 if (section && !section.hidden) {
                     var box = section.getBoundingClientRect();
-                    var offset = window.scrollY + box.top - 96;
+                    var offset = window.scrollY + box.top - 118;
                     window.scrollTo({ top: offset < 0 ? 0 : offset, behavior: 'smooth' });
                 }
             } else if (target === 'all') {
