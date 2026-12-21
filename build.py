@@ -10,7 +10,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
 # PasteShare paste id per caption. Adding a video is one line here, then rebuild.
 PASTES = {
     "ماسبق دراسته 1": "clZJyvnbwwmZ",
-    "محاضرة 1": "7J0V37P0dpfL",
+    "محاضرة 1": "JDxwqpurCCsU",
     "المراجعة النهائية 5 - موضوعات": "xFRuigBwCRKd",
     "المراجعة النهائية 5 - ايميل": "erjM4VhQkzBJ",
     "المراجعة النهائية 6 - الامتحانات": "v7hfcM4J6NHd",
