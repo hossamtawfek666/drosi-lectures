@@ -10,6 +10,9 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
 PASTES = {
     "ماسبق دراسته 1": "8Y3LH9AkQ3Bs",
     "محاضرة 1": "7J0V37P0dpfL",
+    "المراجعة النهائية 5 - موضوعات": "xFRuigBwCRKd",
+    "المراجعة النهائية 5 - ايميل": "erjM4VhQkzBJ",
+    "المراجعة النهائية 6 - الامتحانات": "v7hfcM4J6NHd",
 }
 
 
