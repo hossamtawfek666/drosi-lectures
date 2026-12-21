@@ -277,12 +277,9 @@ def main():
             cards.append(card(item, index))
         blocks.append(
             '<section class="section" id="s-%s" data-section="%s">\n'
-            '<div class="section-head"><h2 class="section-title">%s</h2>'
-            '<div class="section-tools">'
-            '<span class="sec-progress" data-progress="%s" hidden></span>'
-            '<button type="button" class="share-btn" data-share-section="%s" aria-label="شارك قسم %s">%s<span>شارك</span></button>'
-            '</div></div>\n<div class="grid">\n%s\n</div>\n</section>'
-            % (key, key, esc(label), key, key, esc(label), SHARE_SVG, "\n".join(cards)))
+            '<div class="section-head"><h2 class="section-title">%s</h2></div>\n'
+            '<div class="grid">\n%s\n</div>\n</section>'
+            % (key, key, esc(label), "\n".join(cards)))
 
     css = _read("styles.css")
     js = _read("app.js")
