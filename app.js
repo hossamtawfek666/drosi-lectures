@@ -156,8 +156,17 @@
         zoomHome = holder;
         lastFocus = document.activeElement;
         var stage = zoom.querySelector('.zoom-stage');
+        var resumeAt = video.currentTime;
+        var wasPlaying = !video.paused && !video.ended;
         stage.appendChild(video);
         video.style.width = '100%';
+        if (resumeAt > 0) {
+            try { video.currentTime = resumeAt; } catch (error) {}
+        }
+        if (wasPlaying) {
+            var attempt = video.play();
+            if (attempt && attempt.catch) attempt.catch(function () {});
+        }
         setZoom(1);
         zoom.hidden = false;
         document.body.classList.add('is-zoomed');
