@@ -237,7 +237,8 @@ main, .hero, .tools, .closing { max-width: 1040px; margin-inline: auto; }
 .launch-title { font-size: 13.5px; font-weight: 700; }
 .launch-meta { font-size: 11.5px; color: var(--ink-2); }
 
-video.player-video { width: 100%; border-radius: 14px; display: block; background: #000; }
+video.player-video { width: 100%; max-width: 100%; margin: 0 auto; border-radius: 14px; display: block;
+    background: #000; image-rendering: auto; filter: none; }
 
 .docs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 
@@ -363,4 +364,7 @@ body.is-zoomed { overflow: hidden; }
     height: auto;
     margin: 0 auto;
     background: #000;
+    /* zooming is the whole point here, so keep the pixels crisp instead of blurring them */
+    image-rendering: pixelated;
+    filter: none;
 }

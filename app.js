@@ -82,6 +82,11 @@
         video.playsInline = true;
         video.preload = 'metadata';
         video.src = src;
+        // Never let the page stretch the video past its own pixel size: that is what
+        // makes a 300p lecture look soft on a wide screen.
+        video.addEventListener('loadedmetadata', function () {
+            if (video.videoWidth) video.style.maxWidth = video.videoWidth + 'px';
+        });
         holder.innerHTML = '';
         holder.appendChild(video);
 
