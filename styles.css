@@ -298,3 +298,66 @@ video.player-video { width: 100%; border-radius: 14px; display: block; backgroun
     .hero { grid-template-columns: 1.2fr 0.8fr; align-items: center; padding: 44px 40px 40px; }
     .hero-art { display: flex; align-items: center; justify-content: center; }
 }
+
+/* Enlarged player */
+.player-bar { display: flex; gap: 8px; margin-top: 8px; }
+
+.zoom-open,
+.zoom-bar button {
+    font: inherit;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(35, 40, 48, 0.18);
+    background: var(--white);
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.zoom-open:hover,
+.zoom-bar button:hover { background: var(--tint); }
+
+.zoom[hidden] { display: none; }
+
+.zoom {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    background: #0c100a;
+}
+
+body.is-zoomed { overflow: hidden; }
+
+.zoom-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #151b12;
+    color: #f3f6ee;
+}
+
+.zoom-bar button { background: #f3f6ee; border-color: transparent; }
+
+.zoom-level { min-width: 3.4em; text-align: center; font-size: 13px; color: #f3f6ee; }
+
+.zoom-stage {
+    flex: 1 1 auto;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    background: #000;
+}
+
+.zoom-stage video {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin: 0 auto;
+    background: #000;
+}

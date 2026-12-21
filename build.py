@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds index.html for the course site. Edit the data below, run this, push."""
 import html
+import zlib
 import json
 import os
 
@@ -183,6 +184,15 @@ def card(item):
             % (esc(search), head_art, esc(item["caption"]), esc(sub), player(item), doc_rows(docs)))
 
 
+def _asset_version(name):
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), name)
+    try:
+        with open(path, "rb") as handle:
+            return format(zlib.crc32(handle.read()) & 0xFFFFFFFF, "08x")[:8]
+    except OSError:
+        return "0"
+
+
 def main():
     total_videos = sum(len(items) for _, _, items in SECTIONS)
     total_docs = sum(len(i.get("docs", [])) for _, _, items in SECTIONS for i in items)
@@ -208,7 +218,7 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مكتبة الكورس</title>
 <meta name="description" content="محاضرات الكورس وملازمها ونماذج الإجابة في مكان واحد.">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v={cssv}">
 </head>
 <body>
 <header class="hero">
@@ -243,7 +253,7 @@ def main():
 </main>
 
 <footer class="closing">المحاضرات والفيديوهات منقولة من قناة الكورس بترتيبها، وملزمة محاضرة 6 مش موجودة فيها.</footer>
-<script src="app.js"></script>
+<script src="app.js?v={jsv}"></script>
 </body>
 </html>
 """.format(
@@ -254,6 +264,8 @@ def main():
         size=size(total_bytes),
         pending_pill=('<span class="stat is-quiet"><b>%d</b> ناقص</span>' % pending) if pending else "",
         search_icon=SEARCH_SVG,
+        cssv=_asset_version("styles.css"),
+        jsv=_asset_version("app.js"),
         chips="".join(chips),
         blocks="\n".join(blocks),
     )
