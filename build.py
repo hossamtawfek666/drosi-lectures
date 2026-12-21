@@ -6,8 +6,19 @@ import os
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
 
-RAW = "https://techtools.cz/paste-api/pastes/8Y3LH9AkQ3Bs/raw?i=0"
-VIEWER = "https://techtools.cz/tools/paste-share/view.html?p=8Y3LH9AkQ3Bs"
+# PasteShare paste id per caption. Adding a video is one line here, then rebuild.
+PASTES = {
+    "ماسبق دراسته 1": "8Y3LH9AkQ3Bs",
+    "محاضرة 1": "7J0V37P0dpfL",
+}
+
+
+def raw_url(pid):
+    return "https://techtools.cz/paste-api/pastes/%s/raw?i=0" % pid
+
+
+def viewer_url(pid):
+    return "https://techtools.cz/tools/paste-share/view.html?p=%s" % pid
 
 # caption, raw video url (empty until uploaded), viewer url, cover image (or ""), docs
 DOCS = {
@@ -33,7 +44,7 @@ LECTURE_COVERS = ["lecture-1-cover.jpg", "lecture-2-cover.jpg", "lecture-3-cover
 
 SECTIONS = [
     ("past", "ماسبق دراسته", [
-        {"caption": "ماسبق دراسته 1", "raw": RAW, "viewer": VIEWER, "cover": "", "docs": []},
+        {"caption": "ماسبق دراسته 1", "raw": "", "viewer": "", "cover": "", "docs": []},
         {"caption": "ماسبق دراسته 2", "raw": "", "viewer": "", "cover": "", "docs": []},
     ]),
     ("lectures", "المحاضرات", [
@@ -61,6 +72,14 @@ SECTIONS = [
         ]
     ]),
 ]
+
+for _key, _title, _items in SECTIONS:
+    for _it in _items:
+        _pid = PASTES.get(_it["caption"])
+        if _pid:
+            _it["raw"] = raw_url(_pid)
+            _it["viewer"] = viewer_url(_pid)
+
 
 PLAY_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon">'
             '<path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg>')
