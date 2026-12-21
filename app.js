@@ -241,6 +241,7 @@
         var resumeAt = video.currentTime;
         var wasPlaying = !video.paused && !video.ended;
         stage.appendChild(video);
+        video.style.maxWidth = 'none';
         video.style.width = '100%';
         if (resumeAt > 0) {
             try { video.currentTime = resumeAt; } catch (error) {}
@@ -265,6 +266,7 @@
         }
         if (zoomVideo && zoomHome) {
             zoomVideo.style.width = '';
+            zoomVideo.style.maxWidth = zoomVideo.videoWidth ? zoomVideo.videoWidth + 'px' : '';
             zoomHome.insertBefore(zoomVideo, zoomHome.firstChild);
         }
         zoom.hidden = true;
