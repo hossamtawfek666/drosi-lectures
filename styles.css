@@ -353,6 +353,7 @@ body.is-zoomed { overflow: hidden; }
     background: #000;
     touch-action: none;
     cursor: grab;
+    direction: ltr; /* panning maths is left-to-right even on an RTL page */
 }
 
 .zoom-stage video {
