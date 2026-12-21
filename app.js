@@ -190,9 +190,11 @@
         if (event.touches.length === 2 && pinch.active) {
             event.preventDefault();
             setZoom(pinch.level * (touchDistance(event.touches) / pinch.dist), true);
-            if (stage.scrollWidth) {
-                stage.scrollLeft = pinch.ratio * stage.scrollWidth - pinch.cx;
-            }
+            var ratio = pinch.ratio, cx = pinch.cx;
+            requestAnimationFrame(function () {
+                if (!zoom || zoom.hidden) return;
+                stage.scrollLeft = ratio * stage.scrollWidth - cx;
+            });
         } else if (event.touches.length === 1 && pinch.drag) {
             event.preventDefault();
             stage.scrollLeft = pinch.drag.left - (event.touches[0].clientX - pinch.drag.x);
