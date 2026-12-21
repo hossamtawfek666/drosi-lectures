@@ -94,6 +94,8 @@
         zoomBtn.setAttribute('aria-label', 'كبّر الفيديو');
         bar.appendChild(zoomBtn);
         holder.appendChild(bar);
+
+        video.addEventListener('dblclick', function () { openZoom(video, holder); });
     });
 
     // Enlarge one video over the page, with its own zoom controls and fullscreen.
@@ -115,6 +117,13 @@
             '<button type="button" data-act="close" class="zoom-close">إغلاق</button>' +
             '</div><div class="zoom-stage"></div>';
         document.body.appendChild(zoom);
+
+        var stage = zoom.querySelector('.zoom-stage');
+        stage.addEventListener('touchstart', onTouchStart, { passive: false });
+        stage.addEventListener('touchmove', onTouchMove, { passive: false });
+        stage.addEventListener('touchend', onTouchEnd);
+        stage.addEventListener('touchcancel', onTouchEnd);
+
         zoom.addEventListener('click', function (event) {
             var act = event.target.closest ? event.target.closest('[data-act]') : null;
             if (!act) return;
@@ -131,11 +140,77 @@
         });
     }
 
-    function setZoom(level) {
-        zoomLevel = Math.min(4, Math.max(1, Math.round(level * 2) / 2));
+    function setZoom(level, smooth) {
+        var step = smooth ? 20 : 2;
+        zoomLevel = Math.min(4, Math.max(1, Math.round(level * step) / step));
         if (zoomVideo) zoomVideo.style.width = (zoomLevel * 100) + '%';
         var label = zoom.querySelector('.zoom-level');
         if (label) label.textContent = zoomLevel.toFixed(1) + '×';
+    }
+
+    var pinch = { active: false, dist: 0, level: 1, cx: 0, cy: 0, ratio: 0, drag: null };
+
+    function touchDistance(touches) {
+        var dx = touches[0].clientX - touches[1].clientX;
+        var dy = touches[0].clientY - touches[1].clientY;
+        return Math.sqrt(dx * dx + dy * dy) || 1;
+    }
+
+    function touchCentre(touches) {
+        return {
+            x: (touches[0].clientX + touches[1].clientX) / 2,
+            y: (touches[0].clientY + touches[1].clientY) / 2
+        };
+    }
+
+    function onTouchStart(event) {
+        var stage = event.currentTarget;
+        if (event.touches.length === 2) {
+            var box = stage.getBoundingClientRect();
+            var centre = touchCentre(event.touches);
+            pinch.active = true;
+            pinch.dist = touchDistance(event.touches);
+            pinch.level = zoomLevel;
+            pinch.cx = centre.x - box.left;
+            pinch.cy = centre.y - box.top;
+            pinch.ratio = stage.scrollWidth ? (stage.scrollLeft + pinch.cx) / stage.scrollWidth : 0;
+            pinch.drag = null;
+            event.preventDefault();
+        } else if (event.touches.length === 1) {
+            pinch.active = false;
+            pinch.drag = {
+                x: event.touches[0].clientX, y: event.touches[0].clientY,
+                left: stage.scrollLeft, top: stage.scrollTop
+            };
+        }
+    }
+
+    function onTouchMove(event) {
+        var stage = event.currentTarget;
+        if (event.touches.length === 2 && pinch.active) {
+            event.preventDefault();
+            setZoom(pinch.level * (touchDistance(event.touches) / pinch.dist), true);
+            if (stage.scrollWidth) {
+                stage.scrollLeft = pinch.ratio * stage.scrollWidth - pinch.cx;
+            }
+        } else if (event.touches.length === 1 && pinch.drag) {
+            event.preventDefault();
+            stage.scrollLeft = pinch.drag.left - (event.touches[0].clientX - pinch.drag.x);
+            stage.scrollTop = pinch.drag.top - (event.touches[0].clientY - pinch.drag.y);
+        }
+    }
+
+    function onTouchEnd(event) {
+        var stage = event.currentTarget;
+        if (event.touches.length < 2) pinch.active = false;
+        if (!event.touches.length) {
+            pinch.drag = null;
+        } else if (event.touches.length === 1) {
+            pinch.drag = {
+                x: event.touches[0].clientX, y: event.touches[0].clientY,
+                left: stage.scrollLeft, top: stage.scrollTop
+            };
+        }
     }
 
     function goFullscreen() {

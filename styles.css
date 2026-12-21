@@ -351,6 +351,8 @@ body.is-zoomed { overflow: hidden; }
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
     background: #000;
+    touch-action: none;
+    cursor: grab;
 }
 
 .zoom-stage video {
