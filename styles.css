@@ -157,8 +157,46 @@ main, .hero, .tools, .closing { max-width: 1040px; margin-inline: auto; }
 
 .section { margin-top: 32px; }
 
-.section-title {
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     margin: 0 0 16px;
+    flex-wrap: wrap;
+}
+
+.section-tools { display: flex; align-items: center; gap: 8px; }
+
+.sec-progress {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--tint);
+    border-radius: 999px;
+    padding: 4px 10px;
+}
+
+.share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 32px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.share-btn:hover { border-color: var(--green-2); color: var(--green); }
+.share-icon { width: 15px; height: 15px; }
+
+.section-title {
+    margin: 0;
     font-family: 'CrsAlex', system-ui, sans-serif;
     font-size: 24px;
     line-height: 1.25;
@@ -244,13 +282,40 @@ video.player-video { width: 100%; max-width: 100%; margin: 0 auto; border-radius
 
 .doc {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 10px;
+    align-items: stretch;
+    gap: 4px;
+    padding: 0;
     border-radius: 12px;
     border: 1px solid var(--line);
     background: var(--white);
+    overflow: hidden;
 }
+
+.doc-link {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 10px;
+    color: inherit;
+    text-decoration: none;
+    min-width: 0;
+}
+
+.doc-link:hover { background: #f7f8ef; }
+
+.doc-dl {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    border-inline-start: 1px solid var(--line);
+    color: var(--green);
+    text-decoration: none;
+}
+
+.doc-dl:hover { background: var(--tint); }
+.dl-icon { width: 20px; height: 20px; }
 
 .doc.is-pending { border-style: dashed; background: #fbfbf5; }
 
@@ -264,6 +329,7 @@ video.player-video { width: 100%; max-width: 100%; margin: 0 auto; border-radius
 .doc-open {
     flex: 0 0 auto;
     display: inline-flex;
+    margin-inline-start: auto;
     align-items: center;
     justify-content: center;
     min-height: 32px;
@@ -367,4 +433,51 @@ body.is-zoomed { overflow: hidden; }
     /* zooming is the whole point here, so keep the pixels crisp instead of blurring them */
     image-rendering: pixelated;
     filter: none;
+}
+
+.search-kbd {
+    position: absolute;
+    inset-inline-end: 12px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink-3);
+    font-size: 12px;
+    font-family: inherit;
+    pointer-events: none;
+}
+
+@media (max-width: 719px) { .search-kbd { display: none; } }
+
+/* Phones: compact hero, and the search + sections stay reachable while scrolling. */
+@media (max-width: 719px) {
+    body { padding: 12px 12px 40px; }
+    .hero { padding: 18px 16px 16px; border-radius: 18px; gap: 0; }
+    .hero h1 { font-size: 26px; line-height: 1.2; }
+    .lede { display: none; }
+    .eyebrow { margin-bottom: 8px; }
+    .stats { margin-top: 12px; gap: 6px; }
+    .stat { padding: 5px 11px; font-size: 12px; }
+    .tools {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        margin-top: 12px;
+        padding: 10px;
+        gap: 8px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.97);
+        box-shadow: 0 6px 18px rgba(35, 40, 48, 0.08);
+    }
+    .search-input { height: 44px; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex: 0 0 auto; min-height: 36px; padding: 6px 12px; font-size: 13px; }
+    .count { display: none; }
+    .section { margin-top: 26px; }
+    .section-title { font-size: 21px; }
 }

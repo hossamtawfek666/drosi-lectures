@@ -1,11 +1,499 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مكتبة الكورس</title>
 <meta name="description" content="محاضرات الكورس وملازمها ونماذج الإجابة في مكان واحد.">
-<link rel="stylesheet" href="styles.css?v=f0b4b2bb">
+<meta name="theme-color" content="#2f4526">
+<link rel="preconnect" href="https://techtools.cz" crossorigin>
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>@font-face { font-family: 'CrsCairo'; src: url('assets/fonts/cairo-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'CrsCairo'; src: url('assets/fonts/cairo-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'CrsAlex'; src: url('assets/fonts/alexandria-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+:root {
+    --cream: #fafaf3;
+    --ink: #232830;
+    --ink-2: rgba(35, 40, 48, 0.62);
+    --ink-3: rgba(35, 40, 48, 0.38);
+    --green: #2f4526;
+    --green-2: #6b8e4e;
+    --lime: #d3e87a;
+    --tint: #eef3e4;
+    --line: rgba(35, 40, 48, 0.14);
+    --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'CrsCairo', 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+}
+
+body { padding: 24px 16px 48px; }
+
+main, .hero, .tools, .closing { max-width: 1040px; margin-inline: auto; }
+
+.hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 32px 24px 28px;
+    background:
+        radial-gradient(120% 140% at 88% 8%, rgba(211, 232, 122, 0.22) 0%, rgba(211, 232, 122, 0) 55%),
+        linear-gradient(155deg, #22371f 0%, #2f4526 52%, #3d5a2d 100%);
+    color: #fff;
+}
+
+.eyebrow { margin: 0 0 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--lime); }
+
+.hero h1 {
+    margin: 0;
+    font-family: 'CrsAlex', system-ui, sans-serif;
+    font-size: clamp(30px, 8vw, 46px);
+    line-height: 1.16;
+    letter-spacing: -0.015em;
+}
+
+.hero h1 span { color: var(--lime); }
+
+.lede { margin: 16px 0 0; max-width: 46ch; font-size: 15px; line-height: 1.85; color: rgba(255, 255, 255, 0.82); }
+
+.stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+
+.stat {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 13px;
+}
+
+.stat b { font-family: 'CrsAlex', system-ui, sans-serif; font-size: 15px; color: var(--lime); }
+.stat.is-quiet { background: rgba(255, 255, 255, 0.04); color: rgba(255, 255, 255, 0.75); }
+.stat.is-quiet b { color: rgba(255, 255, 255, 0.85); }
+
+.hero-art { display: none; }
+
+.art-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 104px;
+    height: 138px;
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+}
+
+.art-card b { font-family: 'CrsAlex', system-ui, sans-serif; font-size: 26px; line-height: 1; color: var(--lime); }
+.art-card i { display: block; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.22); }
+.art-card i:last-child { width: 62%; }
+.art-1 { transform: rotate(-11deg) translate(14px, 8px); }
+.art-2 { position: relative; z-index: 2; transform: translateY(-8px); background: linear-gradient(180deg, rgba(211, 232, 122, 0.24), rgba(255, 255, 255, 0.06)); }
+.art-3 { transform: rotate(11deg) translate(-14px, 8px); }
+
+.tools {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 18px;
+    background: var(--white);
+    border: 1px solid var(--line);
+}
+
+.search { position: relative; display: flex; align-items: center; }
+
+.search-icon { position: absolute; inset-inline-start: 14px; width: 20px; height: 20px; color: var(--ink-3); pointer-events: none; }
+
+.search-input {
+    width: 100%;
+    height: 50px;
+    padding-inline: 44px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fdfdf8;
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+    appearance: none;
+}
+
+.search-input::placeholder { color: var(--ink-3); }
+.search-input:focus { border-color: var(--green-2); background: #fff; }
+.search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 15px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.chip:hover { border-color: var(--green-2); }
+.chip.is-on { background: var(--green); border-color: var(--green); color: var(--cream); }
+.chip-count { font-size: 12px; color: var(--ink-3); }
+.chip.is-on .chip-count { color: rgba(250, 250, 243, 0.72); }
+
+.count { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+
+.section { margin-top: 32px; }
+
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 16px;
+    flex-wrap: wrap;
+}
+
+.section-tools { display: flex; align-items: center; gap: 8px; }
+
+.sec-progress {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--tint);
+    border-radius: 999px;
+    padding: 4px 10px;
+}
+
+.share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 32px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.share-btn:hover { border-color: var(--green-2); color: var(--green); }
+.share-icon { width: 15px; height: 15px; }
+
+.section-title {
+    margin: 0;
+    font-family: 'CrsAlex', system-ui, sans-serif;
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+.grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 18px;
+    background: var(--white);
+    border: 1px solid var(--line);
+}
+
+.card-head { display: flex; align-items: flex-start; gap: 12px; }
+
+.cover { flex: 0 0 auto; width: 112px; height: 63px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line); background: var(--tint); }
+
+.cover.is-empty {
+    display: grid;
+    place-items: center;
+    background: repeating-linear-gradient(135deg, #f2f2e8, #f2f2e8 6px, #fafaf3 6px, #fafaf3 12px);
+}
+
+.cover.is-empty .play-icon { width: 20px; height: 20px; color: var(--ink-3); }
+
+.card-titles { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.card-title { margin: 0; font-family: 'CrsAlex', system-ui, sans-serif; font-size: 17px; line-height: 1.3; }
+.card-sub { margin: 0; font-size: 12px; color: var(--ink-2); }
+
+.player { border-radius: 14px; }
+.player.is-empty,
+.player .launch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 84px;
+    padding: 12px;
+    border-radius: 14px;
+    font: inherit;
+    color: var(--ink);
+    text-align: start;
+}
+
+.player.is-empty { justify-content: center; border: 1.5px dashed rgba(35, 40, 48, 0.2); background: #f7f7ee; color: var(--ink-2); font-size: 13px; }
+
+.player.is-empty .play-icon,
+.launch-art {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--tint);
+    color: var(--green);
+}
+
+.launch {
+    border: 1px solid var(--line);
+    background: var(--tint);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.launch:hover { border-color: var(--green-2); }
+.launch-art { width: 64px; height: 40px; border-radius: 10px; background: var(--white); padding: 0; }
+.launch-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.launch-title { font-size: 13.5px; font-weight: 700; }
+.launch-meta { font-size: 11.5px; color: var(--ink-2); }
+
+video.player-video { width: 100%; max-width: 100%; margin: 0 auto; border-radius: 14px; display: block;
+    background: #000; image-rendering: auto; filter: none; }
+
+.docs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+
+.doc {
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+    padding: 0;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    overflow: hidden;
+}
+
+.doc-link {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 10px;
+    color: inherit;
+    text-decoration: none;
+    min-width: 0;
+}
+
+.doc-link:hover { background: #f7f8ef; }
+
+.doc-dl {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    border-inline-start: 1px solid var(--line);
+    color: var(--green);
+    text-decoration: none;
+}
+
+.doc-dl:hover { background: var(--tint); }
+.dl-icon { width: 20px; height: 20px; }
+
+.doc.is-pending { border-style: dashed; background: #fbfbf5; }
+
+.doc-badge { flex: 0 0 auto; padding: 3px 6px; border-radius: 6px; background: var(--tint); color: var(--green); font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; }
+.doc.is-pending .doc-badge { background: #f0efe6; color: var(--ink-3); }
+
+.doc-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
+.doc-title { font-size: 13.5px; font-weight: 700; line-height: 1.5; }
+.doc-meta { font-size: 11.5px; color: var(--ink-2); white-space: nowrap; }
+
+.doc-open {
+    flex: 0 0 auto;
+    display: inline-flex;
+    margin-inline-start: auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: var(--tint);
+    color: var(--green);
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.doc-open:hover { background: #e2ecd4; }
+.doc-soon { flex: 0 0 auto; font-size: 11.5px; color: var(--ink-3); }
+
+.empty { display: none; margin-top: 24px; padding: 28px 20px; border-radius: 18px; border: 1px solid var(--line); background: var(--white); }
+.empty.is-on { display: block; }
+.empty-title { margin: 0 0 8px; font-family: 'CrsAlex', system-ui, sans-serif; font-size: 16px; }
+.empty-text { margin: 0 0 12px; font-size: 13px; color: var(--ink-2); }
+
+.closing { margin-top: 40px; font-size: 12.5px; color: var(--ink-2); }
+
+@media (min-width: 720px) {
+    body { padding: 32px 24px 56px; }
+    .hero { padding: 40px 36px 34px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .section-title { font-size: 26px; }
+}
+
+@media (min-width: 900px) {
+    .hero { grid-template-columns: 1.2fr 0.8fr; align-items: center; padding: 44px 40px 40px; }
+    .hero-art { display: flex; align-items: center; justify-content: center; }
+}
+
+/* Enlarged player */
+.player-bar { display: flex; gap: 8px; margin-top: 8px; }
+
+.zoom-open,
+.zoom-bar button {
+    font: inherit;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(35, 40, 48, 0.18);
+    background: var(--white);
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.zoom-open:hover,
+.zoom-bar button:hover { background: var(--tint); }
+
+.zoom[hidden] { display: none; }
+
+.zoom {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    background: #0c100a;
+}
+
+body.is-zoomed { overflow: hidden; }
+
+.zoom-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #151b12;
+    color: #f3f6ee;
+}
+
+.zoom-bar button { background: #f3f6ee; border-color: transparent; }
+
+.zoom-level { min-width: 3.4em; text-align: center; font-size: 13px; color: #f3f6ee; }
+
+.zoom-stage {
+    flex: 1 1 auto;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    background: #000;
+    touch-action: none;
+    cursor: grab;
+    direction: ltr; /* panning maths is left-to-right even on an RTL page */
+}
+
+.zoom-stage video {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin: 0 auto;
+    background: #000;
+    /* zooming is the whole point here, so keep the pixels crisp instead of blurring them */
+    image-rendering: pixelated;
+    filter: none;
+}
+
+.search-kbd {
+    position: absolute;
+    inset-inline-end: 12px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink-3);
+    font-size: 12px;
+    font-family: inherit;
+    pointer-events: none;
+}
+
+@media (max-width: 719px) { .search-kbd { display: none; } }
+
+/* Phones: compact hero, and the search + sections stay reachable while scrolling. */
+@media (max-width: 719px) {
+    body { padding: 12px 12px 40px; }
+    .hero { padding: 18px 16px 16px; border-radius: 18px; gap: 0; }
+    .hero h1 { font-size: 26px; line-height: 1.2; }
+    .lede { display: none; }
+    .eyebrow { margin-bottom: 8px; }
+    .stats { margin-top: 12px; gap: 6px; }
+    .stat { padding: 5px 11px; font-size: 12px; }
+    .tools {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        margin-top: 12px;
+        padding: 10px;
+        gap: 8px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.97);
+        box-shadow: 0 6px 18px rgba(35, 40, 48, 0.08);
+    }
+    .search-input { height: 44px; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex: 0 0 auto; min-height: 36px; padding: 6px 12px; font-size: 13px; }
+    .count { display: none; }
+    .section { margin-top: 26px; }
+    .section-title { font-size: 21px; }
+}
+</style>
 </head>
 <body>
 <header class="hero">
@@ -17,6 +505,8 @@
       <span class="stat"><b>24</b> فيديو</span>
       <span class="stat"><b>14</b> ملف</span>
       <span class="stat is-quiet"><b>1</b> ناقص</span>
+      <span class="stat" id="overall-progress" hidden><b>0%</b> خلّصت</span>
+      <span class="stat is-quiet" id="study-time" hidden><b>0</b> دقيقة</span>
     </div>
   </div>
   <div class="hero-art" aria-hidden="true">
@@ -29,60 +519,378 @@
 <div class="tools">
   <div class="search">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="search-icon"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    <input id="q" class="search-input" type="search" placeholder="دوّر على محاضرة أو واجب أو ملف..." aria-label="دوّر على محاضرة أو واجب أو ملف">
+    <input id="q" class="search-input" type="search" placeholder="دوّر على محاضرة أو ملف..." aria-label="دوّر على محاضرة أو واجب أو ملف" autocomplete="off">
+    <kbd class="search-kbd" aria-hidden="true">/</kbd>
   </div>
   <div class="chips" role="group" aria-label="الأقسام"><button type="button" class="chip is-on" data-section="all" aria-pressed="true">الكل<span class="chip-count">24</span></button><button type="button" class="chip" data-section="past" aria-pressed="false">ماسبق دراسته<span class="chip-count">2</span></button><button type="button" class="chip" data-section="lectures" aria-pressed="false">المحاضرات<span class="chip-count">7</span></button><button type="button" class="chip" data-section="homework" aria-pressed="false">الواجبات<span class="chip-count">6</span></button><button type="button" class="chip" data-section="review" aria-pressed="false">المراجعة النهائية<span class="chip-count">9</span></button></div>
   <p class="count" id="count" aria-live="polite">24 فيديو · 10 جاهز · 13 ملف متاح · 17.2 MB</p>
 </div>
 
+<section class="resume" id="resume" hidden aria-live="polite"></section>
+
 <main>
-<section class="section" data-section="past">
-<h2 class="section-title">ماسبق دراسته</h2>
+<section class="section" id="s-past" data-section="past">
+<div class="section-head"><h2 class="section-title">ماسبق دراسته</h2><div class="section-tools"><span class="sec-progress" data-progress="past" hidden></span><button type="button" class="share-btn" data-share-section="past" aria-label="شارك قسم ماسبق دراسته"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="share-icon"><circle cx="17.5" cy="6" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="18" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m9 10.8 6-3.2m-6 5.6 6 3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>شارك</span></button></div></div>
 <div class="grid">
-<article class="card" data-search="ماسبق دراسته 1"><div class="card-head"><img class="cover" src="assets/covers/poster-3.jpg" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">ماسبق دراسته 1</h3><p class="card-sub">فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/clZJyvnbwwmZ/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=clZJyvnbwwmZ"><button type="button" class="launch" aria-label="شغّل ماسبق دراسته 1"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">ماسبق دراسته 1</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div></article>
-<article class="card" data-search="ماسبق دراسته 2"><div class="card-head"><span class="cover is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><div class="card-titles"><h3 class="card-title">ماسبق دراسته 2</h3><p class="card-sub">فيديو</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div></article>
+<article class="card" id="c-1" data-key="ماسبق دراسته 1" data-search="ماسبق دراسته 1"><div class="card-head"><img class="cover" src="assets/covers/poster-3.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">ماسبق دراسته 1</h3><p class="card-sub">فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/clZJyvnbwwmZ/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=clZJyvnbwwmZ"><button type="button" class="launch" aria-label="شغّل ماسبق دراسته 1"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">ماسبق دراسته 1</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div></article>
+<article class="card" id="c-2" data-key="ماسبق دراسته 2" data-search="ماسبق دراسته 2"><div class="card-head"><span class="cover is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><div class="card-titles"><h3 class="card-title">ماسبق دراسته 2</h3><p class="card-sub">فيديو</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div></article>
 </div>
 </section>
-<section class="section" data-section="lectures">
-<h2 class="section-title">المحاضرات</h2>
+<section class="section" id="s-lectures" data-section="lectures">
+<div class="section-head"><h2 class="section-title">المحاضرات</h2><div class="section-tools"><span class="sec-progress" data-progress="lectures" hidden></span><button type="button" class="share-btn" data-share-section="lectures" aria-label="شارك قسم المحاضرات"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="share-icon"><circle cx="17.5" cy="6" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="18" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m9 10.8 6-3.2m-6 5.6 6 3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>شارك</span></button></div></div>
 <div class="grid">
-<article class="card" data-search="محاضرة 1  ملزمة محاضرة 1 نموذج إجابة ورقي 1"><div class="card-head"><img class="cover" src="assets/covers/poster-6.jpg" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">محاضرة 1</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/JDxwqpurCCsU/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=JDxwqpurCCsU"><button type="button" class="launch" aria-label="شغّل محاضرة 1"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">محاضرة 1</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div><ul class="docs"><li class="doc"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 1</span><span class="doc-meta">14 صفحة · <bdi>1.4 MB</bdi></span></span><a class="doc-open" href="files/lecture-1-handout.pdf" target="_blank" rel="noopener" aria-label="افتح ملزمة محاضرة 1">افتح</a></li><li class="doc"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 1</span><span class="doc-meta">4 صفحة · <bdi>658 KB</bdi></span></span><a class="doc-open" href="files/lecture-1-answers.pdf" target="_blank" rel="noopener" aria-label="افتح نموذج إجابة ورقي 1">افتح</a></li></ul></article>
-<article class="card" data-search="حصه 2  ملزمة محاضرة 2 نموذج إجابة ورقي 2"><div class="card-head"><img class="cover" src="assets/covers/lecture-2-cover.jpg" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 2</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div><ul class="docs"><li class="doc"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 2</span><span class="doc-meta">15 صفحة · <bdi>1.9 MB</bdi></span></span><a class="doc-open" href="files/lecture-2-handout.pdf" target="_blank" rel="noopener" aria-label="افتح ملزمة محاضرة 2">افتح</a></li><li class="doc"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 2</span><span class="doc-meta">6 صفحة · <bdi>684 KB</bdi></span></span><a class="doc-open" href="files/lecture-2-answers.pdf" target="_blank" rel="noopener" aria-label="افتح نموذج إجابة ورقي 2">افتح</a></li></ul></article>
-<article class="card" data-search="حصه 3  ملزمة محاضرة 3 نموذج إجابة ورقي 3"><div class="card-head"><img class="cover" src="assets/covers/lecture-3-cover.jpg" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 3</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div><ul class="docs"><li class="doc"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 3</span><span class="doc-meta">16 صفحة · <bdi>1.9 MB</bdi></span></span><a class="doc-open" href="files/lecture-3-handout.pdf" target="_blank" rel="noopener" aria-label="افتح ملزمة محاضرة 3">افتح</a></li><li class="doc"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 3</span><span class="doc-meta">5 صفحة · <bdi>617 KB</bdi></span></span><a class="doc-open" href="files/lecture-3-answers.pdf" target="_blank" rel="noopener" aria-label="افتح نموذج إجابة ورقي 3">افتح</a></li></ul></article>
-<article class="card" data-search="حصه 4  ملزمة محاضرة 4 نموذج إجابة ورقي 4"><div class="card-head"><img class="cover" src="assets/covers/lecture-4-cover.jpg" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 4</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div><ul class="docs"><li class="doc"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 4</span><span class="doc-meta">18 صفحة · <bdi>2.4 MB</bdi></span></span><a class="doc-open" href="files/lecture-4-handout.pdf" target="_blank" rel="noopener" aria-label="افتح ملزمة محاضرة 4">افتح</a></li><li class="doc"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 4</span><span class="doc-meta">8 صفحة · <bdi>1.0 MB</bdi></span></span><a class="doc-open" href="files/lecture-4-answers.pdf" target="_blank" rel="noopener" aria-label="افتح نموذج إجابة ورقي 4">افتح</a></li></ul></article>
-<article class="card" data-search="حصه 5  ملزمة محاضرة 5 نموذج إجابة ورقي 5"><div class="card-head"><img class="cover" src="assets/covers/lecture-5-cover.jpg" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 5</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div><ul class="docs"><li class="doc"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 5</span><span class="doc-meta">16 صفحة · <bdi>1.4 MB</bdi></span></span><a class="doc-open" href="files/lecture-5-handout.pdf" target="_blank" rel="noopener" aria-label="افتح ملزمة محاضرة 5">افتح</a></li><li class="doc"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 5</span><span class="doc-meta">6 صفحة · <bdi>1.2 MB</bdi></span></span><a class="doc-open" href="files/lecture-5-answers.pdf" target="_blank" rel="noopener" aria-label="افتح نموذج إجابة ورقي 5">افتح</a></li></ul></article>
-<article class="card" data-search="حصة 6  ملزمة محاضرة 6 نموذج إجابة ورقي 6"><div class="card-head"><span class="cover is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><div class="card-titles"><h3 class="card-title">حصة 6</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div><ul class="docs"><li class="doc is-pending"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 6</span><span class="doc-meta">مش موجود في القناة</span></span><span class="doc-soon">ناقص</span></li><li class="doc"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 6</span><span class="doc-meta">6 صفحة · <bdi>752 KB</bdi></span></span><a class="doc-open" href="files/lecture-6-answers.pdf" target="_blank" rel="noopener" aria-label="افتح نموذج إجابة ورقي 6">افتح</a></li></ul></article>
-<article class="card" data-search="حصه 7  ملزمة محاضرة 7 نموذج إجابة ورقي 7"><div class="card-head"><img class="cover" src="assets/covers/lecture-7-cover.jpg" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 7</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div><ul class="docs"><li class="doc"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 7</span><span class="doc-meta">20 صفحة · <bdi>2.3 MB</bdi></span></span><a class="doc-open" href="files/lecture-7-handout.pdf" target="_blank" rel="noopener" aria-label="افتح ملزمة محاضرة 7">افتح</a></li><li class="doc"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 7</span><span class="doc-meta">7 صفحة · <bdi>1.2 MB</bdi></span></span><a class="doc-open" href="files/lecture-7-answers.pdf" target="_blank" rel="noopener" aria-label="افتح نموذج إجابة ورقي 7">افتح</a></li></ul></article>
+<article class="card" id="c-3" data-key="محاضرة 1" data-search="محاضرة 1  ملزمة محاضرة 1 نموذج إجابة ورقي 1"><div class="card-head"><img class="cover" src="assets/covers/poster-6.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">محاضرة 1</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/JDxwqpurCCsU/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=JDxwqpurCCsU"><button type="button" class="launch" aria-label="شغّل محاضرة 1"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">محاضرة 1</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div><ul class="docs"><li class="doc"><a class="doc-link" href="files/lecture-1-handout.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 1</span><span class="doc-meta">14 صفحة · <bdi>1.4 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-1-handout.pdf" download aria-label="حمّل ملزمة محاضرة 1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="doc"><a class="doc-link" href="files/lecture-1-answers.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 1</span><span class="doc-meta">4 صفحة · <bdi>658 KB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-1-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
+<article class="card" id="c-4" data-key="حصه 2" data-search="حصه 2  ملزمة محاضرة 2 نموذج إجابة ورقي 2"><div class="card-head"><img class="cover" src="assets/covers/lecture-2-cover.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 2</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div><ul class="docs"><li class="doc"><a class="doc-link" href="files/lecture-2-handout.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 2</span><span class="doc-meta">15 صفحة · <bdi>1.9 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-2-handout.pdf" download aria-label="حمّل ملزمة محاضرة 2"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="doc"><a class="doc-link" href="files/lecture-2-answers.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 2</span><span class="doc-meta">6 صفحة · <bdi>684 KB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-2-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 2"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
+<article class="card" id="c-5" data-key="حصه 3" data-search="حصه 3  ملزمة محاضرة 3 نموذج إجابة ورقي 3"><div class="card-head"><img class="cover" src="assets/covers/lecture-3-cover.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 3</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div><ul class="docs"><li class="doc"><a class="doc-link" href="files/lecture-3-handout.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 3</span><span class="doc-meta">16 صفحة · <bdi>1.9 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-3-handout.pdf" download aria-label="حمّل ملزمة محاضرة 3"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="doc"><a class="doc-link" href="files/lecture-3-answers.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 3</span><span class="doc-meta">5 صفحة · <bdi>617 KB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-3-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 3"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
+<article class="card" id="c-6" data-key="حصه 4" data-search="حصه 4  ملزمة محاضرة 4 نموذج إجابة ورقي 4"><div class="card-head"><img class="cover" src="assets/covers/lecture-4-cover.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 4</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div><ul class="docs"><li class="doc"><a class="doc-link" href="files/lecture-4-handout.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 4</span><span class="doc-meta">18 صفحة · <bdi>2.4 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-4-handout.pdf" download aria-label="حمّل ملزمة محاضرة 4"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="doc"><a class="doc-link" href="files/lecture-4-answers.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 4</span><span class="doc-meta">8 صفحة · <bdi>1.0 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-4-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 4"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
+<article class="card" id="c-7" data-key="حصه 5" data-search="حصه 5  ملزمة محاضرة 5 نموذج إجابة ورقي 5"><div class="card-head"><img class="cover" src="assets/covers/lecture-5-cover.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 5</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div><ul class="docs"><li class="doc"><a class="doc-link" href="files/lecture-5-handout.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 5</span><span class="doc-meta">16 صفحة · <bdi>1.4 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-5-handout.pdf" download aria-label="حمّل ملزمة محاضرة 5"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="doc"><a class="doc-link" href="files/lecture-5-answers.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 5</span><span class="doc-meta">6 صفحة · <bdi>1.2 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-5-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 5"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
+<article class="card" id="c-8" data-key="حصة 6" data-search="حصة 6  ملزمة محاضرة 6 نموذج إجابة ورقي 6"><div class="card-head"><span class="cover is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><div class="card-titles"><h3 class="card-title">حصة 6</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div><ul class="docs"><li class="doc is-pending"><span class="doc-link"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 6</span><span class="doc-meta">مش موجود في القناة</span></span><span class="doc-soon">ناقص</span></span></li><li class="doc"><a class="doc-link" href="files/lecture-6-answers.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 6</span><span class="doc-meta">6 صفحة · <bdi>752 KB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-6-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 6"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
+<article class="card" id="c-9" data-key="حصه 7" data-search="حصه 7  ملزمة محاضرة 7 نموذج إجابة ورقي 7"><div class="card-head"><img class="cover" src="assets/covers/lecture-7-cover.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 7</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div><ul class="docs"><li class="doc"><a class="doc-link" href="files/lecture-7-handout.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 7</span><span class="doc-meta">20 صفحة · <bdi>2.3 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-7-handout.pdf" download aria-label="حمّل ملزمة محاضرة 7"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="doc"><a class="doc-link" href="files/lecture-7-answers.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 7</span><span class="doc-meta">7 صفحة · <bdi>1.2 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-7-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 7"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
 </div>
 </section>
-<section class="section" data-section="homework">
-<h2 class="section-title">الواجبات</h2>
+<section class="section" id="s-homework" data-section="homework">
+<div class="section-head"><h2 class="section-title">الواجبات</h2><div class="section-tools"><span class="sec-progress" data-progress="homework" hidden></span><button type="button" class="share-btn" data-share-section="homework" aria-label="شارك قسم الواجبات"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="share-icon"><circle cx="17.5" cy="6" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="18" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m9 10.8 6-3.2m-6 5.6 6 3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>شارك</span></button></div></div>
 <div class="grid">
-<article class="card" data-search="واجب حصه 2 محاضرة 2"><div class="card-head"><span class="cover is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><div class="card-titles"><h3 class="card-title">واجب حصه 2</h3><p class="card-sub">تحت محاضرة 2</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div></article>
-<article class="card" data-search="واجب حصه3 محاضرة 3"><div class="card-head"><span class="cover is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><div class="card-titles"><h3 class="card-title">واجب حصه3</h3><p class="card-sub">تحت محاضرة 3</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div></article>
-<article class="card" data-search="واجب حصه 4 محاضرة 4"><div class="card-head"><span class="cover is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><div class="card-titles"><h3 class="card-title">واجب حصه 4</h3><p class="card-sub">تحت محاضرة 4</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div></article>
-<article class="card" data-search="واجب حصه 5 محاضرة 5"><div class="card-head"><span class="cover is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><div class="card-titles"><h3 class="card-title">واجب حصه 5</h3><p class="card-sub">تحت محاضرة 5</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div></article>
-<article class="card" data-search="واجب حصة 6 محاضرة 6"><div class="card-head"><span class="cover is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><div class="card-titles"><h3 class="card-title">واجب حصة 6</h3><p class="card-sub">تحت محاضرة 6</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div></article>
-<article class="card" data-search="واجب 7 محاضرة 7"><div class="card-head"><span class="cover is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><div class="card-titles"><h3 class="card-title">واجب 7</h3><p class="card-sub">تحت محاضرة 7</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div></article>
+<article class="card" id="c-10" data-key="واجب حصه 2" data-search="واجب حصه 2 محاضرة 2"><div class="card-head"><span class="cover is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><div class="card-titles"><h3 class="card-title">واجب حصه 2</h3><p class="card-sub">تحت محاضرة 2</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div></article>
+<article class="card" id="c-11" data-key="واجب حصه3" data-search="واجب حصه3 محاضرة 3"><div class="card-head"><span class="cover is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><div class="card-titles"><h3 class="card-title">واجب حصه3</h3><p class="card-sub">تحت محاضرة 3</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div></article>
+<article class="card" id="c-12" data-key="واجب حصه 4" data-search="واجب حصه 4 محاضرة 4"><div class="card-head"><span class="cover is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><div class="card-titles"><h3 class="card-title">واجب حصه 4</h3><p class="card-sub">تحت محاضرة 4</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div></article>
+<article class="card" id="c-13" data-key="واجب حصه 5" data-search="واجب حصه 5 محاضرة 5"><div class="card-head"><span class="cover is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><div class="card-titles"><h3 class="card-title">واجب حصه 5</h3><p class="card-sub">تحت محاضرة 5</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div></article>
+<article class="card" id="c-14" data-key="واجب حصة 6" data-search="واجب حصة 6 محاضرة 6"><div class="card-head"><span class="cover is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><div class="card-titles"><h3 class="card-title">واجب حصة 6</h3><p class="card-sub">تحت محاضرة 6</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div></article>
+<article class="card" id="c-15" data-key="واجب 7" data-search="واجب 7 محاضرة 7"><div class="card-head"><span class="cover is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><div class="card-titles"><h3 class="card-title">واجب 7</h3><p class="card-sub">تحت محاضرة 7</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div></article>
 </div>
 </section>
-<section class="section" data-section="review">
-<h2 class="section-title">المراجعة النهائية</h2>
+<section class="section" id="s-review" data-section="review">
+<div class="section-head"><h2 class="section-title">المراجعة النهائية</h2><div class="section-tools"><span class="sec-progress" data-progress="review" hidden></span><button type="button" class="share-btn" data-share-section="review" aria-label="شارك قسم المراجعة النهائية"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="share-icon"><circle cx="17.5" cy="6" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="18" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m9 10.8 6-3.2m-6 5.6 6 3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>شارك</span></button></div></div>
 <div class="grid">
-<article class="card" data-search="المراجعة النهائية 1 - قواعد 1"><div class="card-head"><span class="cover is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><div class="card-titles"><h3 class="card-title">المراجعة النهائية 1 - قواعد 1</h3><p class="card-sub">فيديو</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div></article>
-<article class="card" data-search="المراجعة النهائية 1 - قواعد 2"><div class="card-head"><img class="cover" src="assets/covers/poster-42.jpg" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">المراجعة النهائية 1 - قواعد 2</h3><p class="card-sub">فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/Wt4q81nft7LY/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=Wt4q81nft7LY"><button type="button" class="launch" aria-label="شغّل المراجعة النهائية 1 - قواعد 2"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">المراجعة النهائية 1 - قواعد 2</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div></article>
-<article class="card" data-search="المراجعة النهائية 2 - قواعد 3"><div class="card-head"><img class="cover" src="assets/covers/poster-44.jpg" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">المراجعة النهائية 2 - قواعد 3</h3><p class="card-sub">فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/mOq1A7vRAQwp/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=mOq1A7vRAQwp"><button type="button" class="launch" aria-label="شغّل المراجعة النهائية 2 - قواعد 3"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">المراجعة النهائية 2 - قواعد 3</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div></article>
-<article class="card" data-search="المراجعة النهائية 3 - مواقف 1"><div class="card-head"><img class="cover" src="assets/covers/poster-46.jpg" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">المراجعة النهائية 3 - مواقف 1</h3><p class="card-sub">فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/ZGmcn69jWl1K/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=ZGmcn69jWl1K"><button type="button" class="launch" aria-label="شغّل المراجعة النهائية 3 - مواقف 1"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">المراجعة النهائية 3 - مواقف 1</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div></article>
-<article class="card" data-search="المراجعة النهائية 3 - مواقف 2"><div class="card-head"><img class="cover" src="assets/covers/poster-47.jpg" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">المراجعة النهائية 3 - مواقف 2</h3><p class="card-sub">فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/tCatG3mF0ZDx/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=tCatG3mF0ZDx"><button type="button" class="launch" aria-label="شغّل المراجعة النهائية 3 - مواقف 2"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">المراجعة النهائية 3 - مواقف 2</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div></article>
-<article class="card" data-search="المراجعة النهائية 4 - قطع"><div class="card-head"><img class="cover" src="assets/covers/poster-49.jpg" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">المراجعة النهائية 4 - قطع</h3><p class="card-sub">فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/F7rJWL5Mi2tU/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=F7rJWL5Mi2tU"><button type="button" class="launch" aria-label="شغّل المراجعة النهائية 4 - قطع"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">المراجعة النهائية 4 - قطع</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div></article>
-<article class="card" data-search="المراجعة النهائية 5 - موضوعات"><div class="card-head"><img class="cover" src="assets/covers/poster-51.jpg" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">المراجعة النهائية 5 - موضوعات</h3><p class="card-sub">فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/A7ASJfhVe9Po/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=A7ASJfhVe9Po"><button type="button" class="launch" aria-label="شغّل المراجعة النهائية 5 - موضوعات"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">المراجعة النهائية 5 - موضوعات</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div></article>
-<article class="card" data-search="المراجعة النهائية 5 - ايميل"><div class="card-head"><img class="cover" src="assets/covers/poster-52.jpg" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">المراجعة النهائية 5 - ايميل</h3><p class="card-sub">فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/Klu79t30Ludi/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=Klu79t30Ludi"><button type="button" class="launch" aria-label="شغّل المراجعة النهائية 5 - ايميل"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">المراجعة النهائية 5 - ايميل</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div></article>
-<article class="card" data-search="المراجعة النهائية 6 - الامتحانات"><div class="card-head"><img class="cover" src="assets/covers/poster-54.jpg" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">المراجعة النهائية 6 - الامتحانات</h3><p class="card-sub">فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/b9FzcuTAsykp/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=b9FzcuTAsykp"><button type="button" class="launch" aria-label="شغّل المراجعة النهائية 6 - الامتحانات"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">المراجعة النهائية 6 - الامتحانات</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div></article>
+<article class="card" id="c-16" data-key="المراجعة النهائية 1 - قواعد 1" data-search="المراجعة النهائية 1 - قواعد 1"><div class="card-head"><span class="cover is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><div class="card-titles"><h3 class="card-title">المراجعة النهائية 1 - قواعد 1</h3><p class="card-sub">فيديو</p></div></div><div class="player is-empty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg><span>الفيديو هيتضاف هنا</span></div></article>
+<article class="card" id="c-17" data-key="المراجعة النهائية 1 - قواعد 2" data-search="المراجعة النهائية 1 - قواعد 2"><div class="card-head"><img class="cover" src="assets/covers/poster-42.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">المراجعة النهائية 1 - قواعد 2</h3><p class="card-sub">فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/Wt4q81nft7LY/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=Wt4q81nft7LY"><button type="button" class="launch" aria-label="شغّل المراجعة النهائية 1 - قواعد 2"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">المراجعة النهائية 1 - قواعد 2</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div></article>
+<article class="card" id="c-18" data-key="المراجعة النهائية 2 - قواعد 3" data-search="المراجعة النهائية 2 - قواعد 3"><div class="card-head"><img class="cover" src="assets/covers/poster-44.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">المراجعة النهائية 2 - قواعد 3</h3><p class="card-sub">فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/mOq1A7vRAQwp/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=mOq1A7vRAQwp"><button type="button" class="launch" aria-label="شغّل المراجعة النهائية 2 - قواعد 3"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">المراجعة النهائية 2 - قواعد 3</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div></article>
+<article class="card" id="c-19" data-key="المراجعة النهائية 3 - مواقف 1" data-search="المراجعة النهائية 3 - مواقف 1"><div class="card-head"><img class="cover" src="assets/covers/poster-46.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">المراجعة النهائية 3 - مواقف 1</h3><p class="card-sub">فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/ZGmcn69jWl1K/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=ZGmcn69jWl1K"><button type="button" class="launch" aria-label="شغّل المراجعة النهائية 3 - مواقف 1"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">المراجعة النهائية 3 - مواقف 1</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div></article>
+<article class="card" id="c-20" data-key="المراجعة النهائية 3 - مواقف 2" data-search="المراجعة النهائية 3 - مواقف 2"><div class="card-head"><img class="cover" src="assets/covers/poster-47.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">المراجعة النهائية 3 - مواقف 2</h3><p class="card-sub">فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/tCatG3mF0ZDx/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=tCatG3mF0ZDx"><button type="button" class="launch" aria-label="شغّل المراجعة النهائية 3 - مواقف 2"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">المراجعة النهائية 3 - مواقف 2</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div></article>
+<article class="card" id="c-21" data-key="المراجعة النهائية 4 - قطع" data-search="المراجعة النهائية 4 - قطع"><div class="card-head"><img class="cover" src="assets/covers/poster-49.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">المراجعة النهائية 4 - قطع</h3><p class="card-sub">فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/F7rJWL5Mi2tU/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=F7rJWL5Mi2tU"><button type="button" class="launch" aria-label="شغّل المراجعة النهائية 4 - قطع"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">المراجعة النهائية 4 - قطع</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div></article>
+<article class="card" id="c-22" data-key="المراجعة النهائية 5 - موضوعات" data-search="المراجعة النهائية 5 - موضوعات"><div class="card-head"><img class="cover" src="assets/covers/poster-51.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">المراجعة النهائية 5 - موضوعات</h3><p class="card-sub">فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/A7ASJfhVe9Po/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=A7ASJfhVe9Po"><button type="button" class="launch" aria-label="شغّل المراجعة النهائية 5 - موضوعات"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">المراجعة النهائية 5 - موضوعات</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div></article>
+<article class="card" id="c-23" data-key="المراجعة النهائية 5 - ايميل" data-search="المراجعة النهائية 5 - ايميل"><div class="card-head"><img class="cover" src="assets/covers/poster-52.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">المراجعة النهائية 5 - ايميل</h3><p class="card-sub">فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/Klu79t30Ludi/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=Klu79t30Ludi"><button type="button" class="launch" aria-label="شغّل المراجعة النهائية 5 - ايميل"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">المراجعة النهائية 5 - ايميل</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div></article>
+<article class="card" id="c-24" data-key="المراجعة النهائية 6 - الامتحانات" data-search="المراجعة النهائية 6 - الامتحانات"><div class="card-head"><img class="cover" src="assets/covers/poster-54.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">المراجعة النهائية 6 - الامتحانات</h3><p class="card-sub">فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/b9FzcuTAsykp/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=b9FzcuTAsykp"><button type="button" class="launch" aria-label="شغّل المراجعة النهائية 6 - الامتحانات"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">المراجعة النهائية 6 - الامتحانات</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div></article>
 </div>
 </section>
 </main>
 
 <footer class="closing">المحاضرات والفيديوهات منقولة من قناة الكورس بترتيبها، وملزمة محاضرة 6 مش موجودة فيها.</footer>
-<script src="app.js?v=512ab9c1"></script>
+<script>(function () {
+    'use strict';
+
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+    var sections = Array.prototype.slice.call(document.querySelectorAll('.section'));
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+    var input = document.getElementById('q');
+    var count = document.getElementById('count');
+    var total = cards.length;
+    var activeSection = 'all';
+    var restText = count ? count.textContent : '';
+
+    function normalize(value) {
+        return (value || '')
+            .replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g, '')
+            .replace(/[أإآٱ]/g, 'ا')
+            .replace(/ى/g, 'ي')
+            .replace(/ؤ/g, 'و')
+            .replace(/ئ/g, 'ي')
+            .replace(/ة/g, 'ه')
+            .replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); })
+            .toLowerCase()
+            .trim();
+    }
+
+    function apply() {
+        var tokens = normalize(input.value).split(/\s+/).filter(Boolean);
+        var shown = 0;
+
+        cards.forEach(function (card) {
+            var text = normalize(card.getAttribute('data-search'));
+            var matches = tokens.every(function (token) { return text.indexOf(token) !== -1; });
+            var section = card.closest('.section');
+            var inSection = activeSection === 'all' || (section && section.getAttribute('data-section') === activeSection);
+            var visible = matches && inSection;
+            card.hidden = !visible;
+            if (visible) shown += 1;
+        });
+
+        sections.forEach(function (section) {
+            var any = Array.prototype.some.call(section.querySelectorAll('.card'), function (card) { return !card.hidden; });
+            section.hidden = !any;
+        });
+
+        if (tokens.length || activeSection !== 'all') {
+            count.textContent = 'بيبان ' + shown + ' عنصر من ' + total;
+        } else {
+            count.textContent = restText;
+        }
+    }
+
+    chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+            activeSection = chip.getAttribute('data-section');
+            chips.forEach(function (other) {
+                var on = other === chip;
+                other.classList.toggle('is-on', on);
+                other.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            apply();
+            // Jump straight to the section he picked instead of leaving him to scroll.
+            var target = chip.getAttribute('data-section');
+            if (target && target !== 'all') {
+                var section = document.getElementById('s-' + target);
+                if (section && !section.hidden) {
+                    var box = section.getBoundingClientRect();
+                    var offset = window.scrollY + box.top - 96;
+                    window.scrollTo({ top: offset < 0 ? 0 : offset, behavior: 'smooth' });
+                }
+            } else if (target === 'all') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    });
+
+    if (input) {
+        input.addEventListener('input', apply);
+        input.addEventListener('search', apply);
+    }
+
+    // "/" or Ctrl/Cmd+K jumps to search from anywhere on the page.
+    document.addEventListener('keydown', function (event) {
+        if (!input) return;
+        var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+        if ((event.key === '/' && !typing) || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k')) {
+            event.preventDefault();
+            input.focus();
+            input.select();
+        } else if (event.key === 'Escape' && document.activeElement === input) {
+            input.value = '';
+            apply();
+            input.blur();
+        }
+    });
+
+    // A player is created only when the viewer taps play, so no video loads with the page.
+    document.addEventListener('click', function (event) {
+        var button = event.target.closest ? event.target.closest('.player .launch') : null;
+        if (!button) return;
+        var holder = button.closest('.player');
+        if (!holder) return;
+        var src = holder.getAttribute('data-src');
+        if (!src) return;
+        event.preventDefault();
+        var video = document.createElement('video');
+        video.className = 'player-video';
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.src = src;
+        // Never let the page stretch the video past its own pixel size: that is what
+        // makes a 300p lecture look soft on a wide screen.
+        video.addEventListener('loadedmetadata', function () {
+            if (video.videoWidth) video.style.maxWidth = video.videoWidth + 'px';
+        });
+        holder.innerHTML = '';
+        holder.appendChild(video);
+
+        var bar = document.createElement('div');
+        bar.className = 'player-bar';
+        var zoomBtn = document.createElement('button');
+        zoomBtn.type = 'button';
+        zoomBtn.className = 'zoom-open';
+        zoomBtn.textContent = 'تكبير';
+        zoomBtn.setAttribute('aria-label', 'كبّر الفيديو');
+        bar.appendChild(zoomBtn);
+        holder.appendChild(bar);
+
+        video.addEventListener('dblclick', function () { openZoom(video, holder); });
+    });
+
+    // Enlarge one video over the page, with its own zoom controls and fullscreen.
+    var zoom = null, zoomVideo = null, zoomHome = null, zoomLevel = 1, lastFocus = null;
+
+    function buildZoom() {
+        zoom = document.createElement('div');
+        zoom.className = 'zoom';
+        zoom.setAttribute('role', 'dialog');
+        zoom.setAttribute('aria-modal', 'true');
+        zoom.setAttribute('aria-label', 'الفيديو مكبّر');
+        zoom.hidden = true;
+        zoom.innerHTML = '<div class="zoom-bar">' +
+            '<button type="button" data-act="in" aria-label="كبّر أكثر">+</button>' +
+            '<span class="zoom-level" aria-live="polite">1.0×</span>' +
+            '<button type="button" data-act="out" aria-label="صغّر">−</button>' +
+            '<button type="button" data-act="reset">الحجم الأصلي</button>' +
+            '<button type="button" data-act="fs">ملء الشاشة</button>' +
+            '<button type="button" data-act="close" class="zoom-close">إغلاق</button>' +
+            '</div><div class="zoom-stage"></div>';
+        document.body.appendChild(zoom);
+
+        var stage = zoom.querySelector('.zoom-stage');
+        stage.addEventListener('touchstart', onTouchStart, { passive: false });
+        stage.addEventListener('touchmove', onTouchMove, { passive: false });
+        stage.addEventListener('touchend', onTouchEnd);
+        stage.addEventListener('touchcancel', onTouchEnd);
+
+        zoom.addEventListener('click', function (event) {
+            var act = event.target.closest ? event.target.closest('[data-act]') : null;
+            if (!act) return;
+            var kind = act.getAttribute('data-act');
+            if (kind === 'in') setZoom(zoomLevel + 0.5);
+            else if (kind === 'out') setZoom(zoomLevel - 0.5);
+            else if (kind === 'reset') setZoom(1);
+            else if (kind === 'close') closeZoom();
+            else if (kind === 'fs') goFullscreen();
+        });
+        document.addEventListener('keydown', function (event) {
+            if (zoom.hidden) return;
+            if (event.key === 'Escape') closeZoom();
+        });
+    }
+
+    function setZoom(level, smooth) {
+        var step = smooth ? 20 : 2;
+        zoomLevel = Math.min(4, Math.max(1, Math.round(level * step) / step));
+        if (zoomVideo) zoomVideo.style.width = (zoomLevel * 100) + '%';
+        var label = zoom.querySelector('.zoom-level');
+        if (label) label.textContent = zoomLevel.toFixed(1) + '×';
+    }
+
+    var pinch = { active: false, dist: 0, level: 1, cx: 0, cy: 0, ratio: 0, drag: null };
+
+    function touchDistance(touches) {
+        var dx = touches[0].clientX - touches[1].clientX;
+        var dy = touches[0].clientY - touches[1].clientY;
+        return Math.sqrt(dx * dx + dy * dy) || 1;
+    }
+
+    function touchCentre(touches) {
+        return {
+            x: (touches[0].clientX + touches[1].clientX) / 2,
+            y: (touches[0].clientY + touches[1].clientY) / 2
+        };
+    }
+
+    function onTouchStart(event) {
+        var stage = event.currentTarget;
+        if (event.touches.length === 2) {
+            var box = stage.getBoundingClientRect();
+            var centre = touchCentre(event.touches);
+            pinch.active = true;
+            pinch.dist = touchDistance(event.touches);
+            pinch.level = zoomLevel;
+            pinch.cx = centre.x - box.left;
+            pinch.cy = centre.y - box.top;
+            pinch.ratio = stage.scrollWidth ? (stage.scrollLeft + pinch.cx) / stage.scrollWidth : 0;
+            pinch.drag = null;
+            event.preventDefault();
+        } else if (event.touches.length === 1) {
+            pinch.active = false;
+            pinch.drag = {
+                x: event.touches[0].clientX, y: event.touches[0].clientY,
+                left: stage.scrollLeft, top: stage.scrollTop
+            };
+        }
+    }
+
+    function onTouchMove(event) {
+        var stage = event.currentTarget;
+        if (event.touches.length === 2 && pinch.active) {
+            event.preventDefault();
+            setZoom(pinch.level * (touchDistance(event.touches) / pinch.dist), true);
+            var ratio = pinch.ratio, cx = pinch.cx;
+            requestAnimationFrame(function () {
+                if (!zoom || zoom.hidden) return;
+                stage.scrollLeft = ratio * stage.scrollWidth - cx;
+            });
+        } else if (event.touches.length === 1 && pinch.drag) {
+            event.preventDefault();
+            stage.scrollLeft = pinch.drag.left - (event.touches[0].clientX - pinch.drag.x);
+            stage.scrollTop = pinch.drag.top - (event.touches[0].clientY - pinch.drag.y);
+        }
+    }
+
+    function onTouchEnd(event) {
+        var stage = event.currentTarget;
+        if (event.touches.length < 2) pinch.active = false;
+        if (!event.touches.length) {
+            pinch.drag = null;
+        } else if (event.touches.length === 1) {
+            pinch.drag = {
+                x: event.touches[0].clientX, y: event.touches[0].clientY,
+                left: stage.scrollLeft, top: stage.scrollTop
+            };
+        }
+    }
+
+    function goFullscreen() {
+        var target = zoom;
+        if (!target) return;
+        if (target.requestFullscreen) {
+            target.requestFullscreen().catch(function () {});
+        } else if (zoomVideo && zoomVideo.webkitEnterFullscreen) {
+            zoomVideo.webkitEnterFullscreen();
+        } else if (target.webkitRequestFullscreen) {
+            target.webkitRequestFullscreen();
+        }
+    }
+
+    function openZoom(video, holder) {
+        if (!zoom) buildZoom();
+        zoomVideo = video;
+        zoomHome = holder;
+        lastFocus = document.activeElement;
+        var stage = zoom.querySelector('.zoom-stage');
+        var resumeAt = video.currentTime;
+        var wasPlaying = !video.paused && !video.ended;
+        stage.appendChild(video);
+        video.style.maxWidth = 'none';
+        video.style.width = '100%';
+        if (resumeAt > 0) {
+            try { video.currentTime = resumeAt; } catch (error) {}
+        }
+        if (wasPlaying) {
+            var attempt = video.play();
+            if (attempt && attempt.catch) attempt.catch(function () {});
+        }
+        setZoom(1);
+        zoom.hidden = false;
+        document.body.classList.add('is-zoomed');
+        var close = zoom.querySelector('.zoom-close');
+        if (close) close.focus();
+    }
+
+    function closeZoom() {
+        if (!zoom || zoom.hidden) return;
+        if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+        } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+        }
+        if (zoomVideo && zoomHome) {
+            zoomVideo.style.width = '';
+            zoomVideo.style.maxWidth = zoomVideo.videoWidth ? zoomVideo.videoWidth + 'px' : '';
+            zoomHome.insertBefore(zoomVideo, zoomHome.firstChild);
+        }
+        zoom.hidden = true;
+        document.body.classList.remove('is-zoomed');
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+        zoomVideo = null;
+        zoomHome = null;
+    }
+
+    document.addEventListener('click', function (event) {
+        var button = event.target.closest ? event.target.closest('.player .zoom-open') : null;
+        if (!button) return;
+        var holder = button.closest('.player');
+        var video = holder ? holder.querySelector('video') : null;
+        if (!video) return;
+        event.preventDefault();
+        openZoom(video, holder);
+    });
+})();
+</script>
 </body>
 </html>

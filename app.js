@@ -58,6 +58,18 @@
                 other.setAttribute('aria-pressed', on ? 'true' : 'false');
             });
             apply();
+            // Jump straight to the section he picked instead of leaving him to scroll.
+            var target = chip.getAttribute('data-section');
+            if (target && target !== 'all') {
+                var section = document.getElementById('s-' + target);
+                if (section && !section.hidden) {
+                    var box = section.getBoundingClientRect();
+                    var offset = window.scrollY + box.top - 96;
+                    window.scrollTo({ top: offset < 0 ? 0 : offset, behavior: 'smooth' });
+                }
+            } else if (target === 'all') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
         });
     });
 
@@ -65,6 +77,21 @@
         input.addEventListener('input', apply);
         input.addEventListener('search', apply);
     }
+
+    // "/" or Ctrl/Cmd+K jumps to search from anywhere on the page.
+    document.addEventListener('keydown', function (event) {
+        if (!input) return;
+        var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+        if ((event.key === '/' && !typing) || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k')) {
+            event.preventDefault();
+            input.focus();
+            input.select();
+        } else if (event.key === 'Escape' && document.activeElement === input) {
+            input.value = '';
+            apply();
+            input.blur();
+        }
+    });
 
     // A player is created only when the viewer taps play, so no video loads with the page.
     document.addEventListener('click', function (event) {
