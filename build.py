@@ -80,15 +80,28 @@ SECTIONS = [
 
 COVERS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "covers")
 
+# Poster frame per caption, cut from the 1080p source. Independent of the video URL,
+# so a poster can be in place before its video lands.
+COVERS = {
+    "ماسبق دراسته 1": "poster-3.jpg",
+    "محاضرة 1": "poster-6.jpg",
+    "المراجعة النهائية 3 - مواقف 1": "poster-46.jpg",
+    "المراجعة النهائية 3 - مواقف 2": "poster-47.jpg",
+    "المراجعة النهائية 4 - قطع": "poster-49.jpg",
+    "المراجعة النهائية 5 - موضوعات": "poster-51.jpg",
+    "المراجعة النهائية 5 - ايميل": "poster-52.jpg",
+    "المراجعة النهائية 6 - الامتحانات": "poster-54.jpg",
+}
+
 for _key, _title, _items in SECTIONS:
     for _it in _items:
         _pid = PASTES.get(_it["caption"])
         if _pid:
             _it["raw"] = raw_url(_pid)
             _it["viewer"] = viewer_url(_pid)
-            _frame = "v-%s.jpg" % _pid
-            if os.path.exists(os.path.join(COVERS_DIR, _frame)):
-                _it["cover"] = _frame
+        _cv = COVERS.get(_it["caption"])
+        if _cv and os.path.exists(os.path.join(COVERS_DIR, _cv)):
+            _it["cover"] = _cv
 
 
 PLAY_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon">'
