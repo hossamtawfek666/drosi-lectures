@@ -179,7 +179,7 @@ main, .hero, .tools, .closing { max-width: 1040px; margin-inline: auto; }
 
 .card-head { display: flex; align-items: flex-start; gap: 12px; }
 
-.cover { flex: 0 0 auto; width: 64px; height: 84px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line); background: var(--tint); }
+.cover { flex: 0 0 auto; width: 112px; height: 63px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line); background: var(--tint); }
 
 .cover.is-empty {
     display: grid;

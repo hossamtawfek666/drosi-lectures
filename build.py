@@ -78,12 +78,17 @@ SECTIONS = [
     ]),
 ]
 
+COVERS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "covers")
+
 for _key, _title, _items in SECTIONS:
     for _it in _items:
         _pid = PASTES.get(_it["caption"])
         if _pid:
             _it["raw"] = raw_url(_pid)
             _it["viewer"] = viewer_url(_pid)
+            _frame = "v-%s.jpg" % _pid
+            if os.path.exists(os.path.join(COVERS_DIR, _frame)):
+                _it["cover"] = _frame
 
 
 PLAY_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon">'
@@ -149,7 +154,7 @@ def card(item):
     else:
         sub = " · ".join(x for x in [f"{len(docs)} ملف" if docs else "", "فيديو"] if x)
     cover = item.get("cover")
-    head_art = (f'<img class="cover" src="assets/covers/{esc(cover)}" alt="" width="64" height="84" loading="lazy" decoding="async">'
+    head_art = (f'<img class="cover" src="assets/covers/{esc(cover)}" alt="" width="112" height="63" loading="lazy" decoding="async">'
                 if cover else f'<span class="cover is-empty">{PLAY_SVG}</span>')
     search = " ".join([item["caption"], f"محاضرة {item['under']}" if item.get("under") else ""]
                       + [d[0] for d in docs]).strip()
