@@ -178,6 +178,14 @@ def esc(text):
     return html.escape(text, quote=True)
 
 
+PAGES_DIR = os.path.join(ROOT, "assets", "pages")
+
+
+def has_pages(filename):
+    stem = os.path.splitext(filename)[0]
+    return os.path.isdir(os.path.join(PAGES_DIR, stem))
+
+
 def doc_rows(docs):
     if not docs:
         return ""
@@ -185,8 +193,11 @@ def doc_rows(docs):
     for title, filename, pages, bytes_ in docs:
         if filename:
             meta = f"{pages} صفحة · <bdi>{size(bytes_)}</bdi>"
+            stem = os.path.splitext(filename)[0]
+            reader = (f' data-doc="{esc(stem)}" data-pages="{pages}" data-title="{esc(title)}"'
+                      if has_pages(filename) else "")
             link = (f'<a class="doc-link" href="files/{esc(filename)}" target="_blank" '
-                    f'rel="noopener"><span class="doc-badge">PDF</span>'
+                    f'rel="noopener"{reader}><span class="doc-badge">PDF</span>'
                     f'<span class="doc-text"><span class="doc-title">{esc(title)}</span>'
                     f'<span class="doc-meta">{meta}</span></span>'
                     f'<span class="doc-open">افتح</span></a>'
@@ -283,6 +294,28 @@ def subset_fonts(page_text):
             os.remove(tmp_text)
 
 
+
+def squeeze_css(text):
+    """Drop comments and redundant whitespace; the page inlines this CSS."""
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    text = re.sub(r"\s*\n\s*", "\n", text)
+    text = re.sub(r"[ \t]{2,}", " ", text)
+    text = re.sub(r"\s*([{};:,>])\s*", r"\1", text)
+    text = text.replace(";}", "}")
+    return text.strip()
+
+
+def squeeze_js(text):
+    """Strip whole-line comments and indentation. Conservative on purpose."""
+    out = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("//"):
+            continue
+        out.append(stripped)
+    return "\n".join(out)
+
+
 def main():
     total_videos = sum(len(items) for _, _, items in SECTIONS)
     total_docs = sum(len(i.get("docs", [])) for _, _, items in SECTIONS for i in items)
@@ -309,8 +342,8 @@ def main():
             '<div class="grid">\n%s\n</div>\n</section>'
             % (key, key, esc(label), "\n".join(cards)))
 
-    css = _read("styles.css")
-    js = _read("app.js")
+    css = squeeze_css("\n".join(_read(n) for n in ("styles.css", "features.css", "features2.css", "features3.css", "features4.css")))
+    js = squeeze_js("\n".join(_read(n) for n in ("app.js", "features.js", "features2.js", "features3.js", "features4.js")))
     page = """<!doctype html>
 <html lang="ar" dir="rtl" data-theme="light">
 <head>

@@ -1,0 +1,277 @@
+/* ==========================================================================
+   Study features: toolbar, resume card, progress, player controls, dark mode.
+   ========================================================================== */
+
+/* Dark mode ---------------------------------------------------------------- */
+[data-theme="dark"] {
+    --cream: #12160e;
+    --ink: #eef2e6;
+    --ink-2: rgba(238, 242, 230, 0.66);
+    --ink-3: rgba(238, 242, 230, 0.42);
+    --green: #a8c98a;
+    --green-2: #8fb46f;
+    --lime: #d3e87a;
+    --tint: #1d2617;
+    --line: rgba(238, 242, 230, 0.16);
+    --white: #1a2015;
+}
+
+[data-theme="dark"] body { background: var(--cream); }
+
+[data-theme="dark"] .hero {
+    background:
+        radial-gradient(120% 140% at 88% 8%, rgba(211, 232, 122, 0.16) 0%, rgba(211, 232, 122, 0) 55%),
+        linear-gradient(155deg, #0e1409 0%, #182312 52%, #22301a 100%);
+}
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .tools,
+[data-theme="dark"] .doc,
+[data-theme="dark"] .zoom-open,
+[data-theme="dark"] .zoom-bar button { background: var(--white); }
+
+[data-theme="dark"] .player .launch { background: var(--white); }
+
+[data-theme="dark"] .chip.is-on { background: var(--green); color: #10160c; }
+[data-theme="dark"] .chip-count { color: var(--ink-3); }
+[data-theme="dark"] .player.is-empty { background: #161d11; border-color: rgba(238, 242, 230, 0.18); }
+[data-theme="dark"] .search-input { color: var(--ink); background: #131810; }
+[data-theme="dark"] .search-input:focus { background: #10150d; }
+[data-theme="dark"] .search-kbd { background: rgba(238, 242, 230, 0.12); color: var(--ink-2); }
+[data-theme="dark"] .doc { background: var(--white); }
+[data-theme="dark"] .doc-open,
+[data-theme="dark"] .doc-badge { color: var(--green); }
+[data-theme="dark"] .search-kbd { background: rgba(238, 242, 230, 0.1); color: var(--ink-2); }
+
+/* Toolbar row -------------------------------------------------------------- */
+.quick-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.quick-row::-webkit-scrollbar { display: none; }
+
+.quick-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    white-space: nowrap;
+    min-height: 34px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.quick-btn:hover { border-color: var(--green-2); color: var(--green); }
+.quick-btn.is-on,
+.quick-btn[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--cream); }
+
+.qi-star { font-size: 14px; line-height: 1; }
+.qi-moon {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    box-shadow: inset -3px -2px 0 0 currentColor;
+}
+
+/* Resume card -------------------------------------------------------------- */
+.resume {
+    max-width: 1040px;
+    margin: 16px auto 0;
+    padding: 14px 16px 0;
+    border-radius: 18px;
+    background: var(--tint);
+    border: 1px solid var(--line);
+    overflow: hidden;
+}
+
+.resume-inner { display: flex; align-items: center; gap: 14px; }
+.resume-text { min-width: 0; flex: 1; }
+.resume-eyebrow { margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--green-2); }
+.resume-title {
+    margin: 2px 0 0;
+    font-family: 'CrsAlex', system-ui, sans-serif;
+    font-size: 17px;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.resume-meta { margin: 2px 0 0; font-size: 12px; color: var(--ink-2); }
+
+.resume-go {
+    flex: none;
+    min-height: 42px;
+    padding: 8px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--green);
+    color: var(--cream);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.resume-go:hover { background: var(--green-2); }
+
+.resume-track { height: 3px; margin: 12px -16px 0; background: rgba(35, 40, 48, 0.1); }
+.resume-track i { display: block; height: 100%; background: var(--green-2); }
+
+/* Card action buttons ------------------------------------------------------ */
+.card-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.card-actions .icon-btn {
+    width: auto;
+    height: 30px;
+    gap: 5px;
+    padding: 0 11px;
+    font-size: 12px;
+    color: var(--ink-2);
+}
+
+.icon-btn {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink-3);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.icon-btn:hover { color: var(--green); border-color: var(--green-2); }
+.icon-btn.is-on { background: var(--green); border-color: var(--green); color: var(--cream); }
+.fav-toggle.is-on { background: #e8c95a; border-color: #e8c95a; color: #4a3a06; }
+
+.card.is-done .card-title::after {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-inline-start: 8px;
+    border-radius: 50%;
+    background: var(--green-2);
+    vertical-align: middle;
+}
+
+.card.is-fav { border-color: rgba(232, 201, 90, 0.55); }
+
+body.only-fav .card:not(.is-fav) { display: none; }
+body.only-fav .section.is-quiet { display: none; }
+
+/* Player controls ---------------------------------------------------------- */
+.player-bar { flex-wrap: wrap; row-gap: 6px; }
+.pgroup { display: flex; flex-wrap: wrap; gap: 6px; margin-inline-end: auto; }
+.player-bar.is-sub { margin-top: 6px; }
+.pgroup-sub { display: flex; flex-wrap: wrap; gap: 6px; margin-inline-end: auto; }
+.pgroup-sub .pbtn { font-size: 11.5px; min-height: 30px; padding: 4px 10px; color: var(--ink-2); }
+
+.pbtn {
+    font: inherit;
+    font-size: 12.5px;
+    min-height: 34px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(35, 40, 48, 0.16);
+    background: var(--white);
+    color: var(--ink);
+    cursor: pointer;
+}
+
+[data-theme="dark"] .pbtn { border-color: rgba(238, 242, 230, 0.18); }
+
+.pbtn:hover { background: var(--tint); border-color: var(--green-2); }
+.pbtn-speed { min-width: 52px; font-weight: 700; }
+.pbtn.done-toggle.is-on { background: var(--green); border-color: var(--green); color: var(--cream); }
+
+.resume-hint {
+    font: inherit;
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px dashed var(--green-2);
+    background: transparent;
+    color: var(--green-2);
+    cursor: pointer;
+}
+
+.next-offer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--tint);
+    border: 1px solid var(--line);
+    font-size: 13px;
+}
+
+.next-text { flex: 1; min-width: 0; }
+.next-go,
+.next-no {
+    font: inherit;
+    font-size: 12.5px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+    cursor: pointer;
+}
+.next-go { background: var(--green); border-color: var(--green); color: var(--cream); font-weight: 700; }
+
+/* Toast -------------------------------------------------------------------- */
+.toast {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 20px;
+    margin-inline: auto;
+    width: max-content;
+    max-width: min(92vw, 420px);
+    padding: 11px 20px;
+    border-radius: 999px;
+    background: var(--green);
+    color: var(--cream);
+    font-size: 13.5px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 950;
+}
+
+.toast.is-on { opacity: 1; transform: translateY(0); }
+
+/* Section progress pill ---------------------------------------------------- */
+.sec-progress { font-variant-numeric: tabular-nums; }
+.sec-progress.is-full { background: var(--green); color: var(--cream); }
+
+@media (prefers-reduced-motion: reduce) {
+    .toast, .quick-btn, .icon-btn { transition: none; }
+}

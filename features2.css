@@ -1,0 +1,181 @@
+/* ==========================================================================
+   Second layer: notes, share, focus, modal, stats, exam page, achievements.
+   ========================================================================== */
+
+/* Accents ------------------------------------------------------------------ */
+[data-accent="blue"] { --green: #1f3f63; --green-2: #4a7fa8; --lime: #a8d8ef; --tint: #e6f0f6; }
+[data-accent="plum"] { --green: #452a4f; --green-2: #8a5fa3; --lime: #e6c8f2; --tint: #f2e8f6; }
+[data-theme="dark"][data-accent="blue"] { --green: #9cc4e2; --green-2: #6d9fc4; --lime: #a8d8ef; --tint: #16232e; }
+[data-theme="dark"][data-accent="plum"] { --green: #cba8dd; --green-2: #a481b8; --lime: #e6c8f2; --tint: #241a2b; }
+
+.qi-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--green-2); border: 2px solid var(--green); }
+
+/* Notes -------------------------------------------------------------------- */
+.note-toggle.has-note { color: var(--green); border-color: var(--green-2); }
+.note-box { margin-top: 2px; }
+.note-area {
+    width: 100%;
+    min-height: 84px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13.5px;
+    line-height: 1.8;
+    resize: vertical;
+}
+.note-area:focus { outline: 2px solid var(--green-2); outline-offset: 1px; }
+
+/* Focus mode --------------------------------------------------------------- */
+body.is-focus { padding-top: 8px; }
+body.is-focus .hero,
+body.is-focus .tools,
+body.is-focus .resume,
+body.is-focus .closing,
+body.is-focus .section:not(.is-focus-section),
+body.is-focus .is-focus-section .card:not(.is-focus-card),
+body.is-focus .is-focus-card .card-actions,
+body.is-focus .is-focus-card .docs { display: none !important; }
+
+body.is-focus .is-focus-section { margin-top: 0; }
+body.is-focus .is-focus-card { border: 0; background: transparent; padding: 0; }
+body.is-focus .is-focus-card .card-head { display: none; }
+body.is-focus .is-focus-card .player-video { max-height: calc(100vh - 140px); }
+
+.focus-exit {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 14px;
+    margin-inline: auto;
+    width: max-content;
+    padding: 9px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 12.5px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+    z-index: 920;
+}
+
+/* Modal -------------------------------------------------------------------- */
+body.is-modal { overflow: hidden; }
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 940;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(12, 16, 10, 0.52);
+    backdrop-filter: blur(2px);
+}
+
+.modal-sheet {
+    width: 100%;
+    max-width: 640px;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 22px 22px 0 0;
+    background: var(--cream);
+    color: var(--ink);
+    box-shadow: 0 -18px 40px rgba(0, 0, 0, 0.28);
+    animation: sheet-in 0.22s ease;
+}
+
+@keyframes sheet-in { from { transform: translateY(24px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+
+.modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.modal-title { margin: 0; font-family: 'CrsAlex', system-ui, sans-serif; font-size: 19px; }
+
+.modal-close {
+    font: inherit;
+    font-size: 13px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink-2);
+    cursor: pointer;
+}
+
+.modal-body { padding: 16px 18px 26px; overflow-y: auto; }
+
+/* Stats grid --------------------------------------------------------------- */
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.stat-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--tint);
+    border: 1px solid var(--line);
+}
+
+.stat-cell-label { font-size: 12px; color: var(--ink-2); }
+.stat-cell-value { font-family: 'CrsAlex', system-ui, sans-serif; font-size: 18px; }
+
+/* قبل الامتحان -------------------------------------------------------------- */
+.exam-note { margin: 0 0 14px; font-size: 13px; color: var(--ink-2); }
+.exam-h3 { margin: 18px 0 8px; font-family: 'CrsAlex', system-ui, sans-serif; font-size: 15px; }
+.exam-list { display: flex; flex-direction: column; gap: 8px; }
+
+.exam-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13.5px;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.exam-row:hover { border-color: var(--green-2); }
+
+.exam-badge {
+    flex: none;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: var(--tint);
+    color: var(--green);
+}
+
+.exam-badge.is-video { background: rgba(211, 232, 122, 0.28); }
+.exam-title { flex: 1; min-width: 0; }
+.exam-go { flex: none; font-size: 12px; font-weight: 700; color: var(--green-2); }
+
+/* Achievement -------------------------------------------------------------- */
+.achievement-canvas { width: 100%; height: auto; border-radius: 18px; display: block; }
+.ach-actions { display: flex; gap: 8px; margin-top: 12px; }
+.ach-actions button { font: inherit; font-size: 13px; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; }
+.ach-actions .next-go { background: var(--green); border-color: var(--green); color: var(--cream); font-weight: 700; }
+
+@media (min-width: 720px) {
+    .modal { align-items: center; }
+    .modal-sheet { border-radius: 22px; }
+}

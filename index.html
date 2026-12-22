@@ -10,492 +10,7 @@
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<style>@font-face { font-family: 'CrsCairo'; src: url('assets/fonts/cairo-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'CrsCairo'; src: url('assets/fonts/cairo-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'CrsAlex'; src: url('assets/fonts/alexandria-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-
-:root {
-    --cream: #fafaf3;
-    --ink: #232830;
-    --ink-2: rgba(35, 40, 48, 0.62);
-    --ink-3: rgba(35, 40, 48, 0.38);
-    --green: #2f4526;
-    --green-2: #6b8e4e;
-    --lime: #d3e87a;
-    --tint: #eef3e4;
-    --line: rgba(35, 40, 48, 0.14);
-    --white: #ffffff;
-}
-
-* { box-sizing: border-box; }
-
-[hidden] { display: none !important; }
-
-html, body {
-    margin: 0;
-    background: var(--cream);
-    color: var(--ink);
-    font-family: 'CrsCairo', 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    font-size: 15px;
-    line-height: 1.7;
-    -webkit-text-size-adjust: 100%;
-}
-
-body { padding: 24px 16px 48px; }
-
-main, .hero, .tools, .closing { max-width: 1040px; margin-inline: auto; }
-
-.hero {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 24px;
-    overflow: hidden;
-    border-radius: 24px;
-    padding: 32px 24px 28px;
-    background:
-        radial-gradient(120% 140% at 88% 8%, rgba(211, 232, 122, 0.22) 0%, rgba(211, 232, 122, 0) 55%),
-        linear-gradient(155deg, #22371f 0%, #2f4526 52%, #3d5a2d 100%);
-    color: #fff;
-}
-
-.eyebrow { margin: 0 0 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--lime); }
-
-.hero h1 {
-    margin: 0;
-    font-family: 'CrsAlex', system-ui, sans-serif;
-    font-size: clamp(30px, 8vw, 46px);
-    line-height: 1.16;
-    letter-spacing: -0.015em;
-}
-
-.hero h1 span { color: var(--lime); }
-
-.lede { margin: 16px 0 0; max-width: 46ch; font-size: 15px; line-height: 1.85; color: rgba(255, 255, 255, 0.82); }
-
-.stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-
-.stat {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 6px;
-    padding: 7px 14px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.1);
-    font-size: 13px;
-}
-
-.stat b { font-family: 'CrsAlex', system-ui, sans-serif; font-size: 15px; color: var(--lime); }
-.stat.is-quiet { background: rgba(255, 255, 255, 0.04); color: rgba(255, 255, 255, 0.75); }
-.stat.is-quiet b { color: rgba(255, 255, 255, 0.85); }
-
-.hero-art { display: none; }
-
-.art-card {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: 104px;
-    height: 138px;
-    padding: 14px;
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
-}
-
-.art-card b { font-family: 'CrsAlex', system-ui, sans-serif; font-size: 26px; line-height: 1; color: var(--lime); }
-.art-card i { display: block; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.22); }
-.art-card i:last-child { width: 62%; }
-.art-1 { transform: rotate(-11deg) translate(14px, 8px); }
-.art-2 { position: relative; z-index: 2; transform: translateY(-8px); background: linear-gradient(180deg, rgba(211, 232, 122, 0.24), rgba(255, 255, 255, 0.06)); }
-.art-3 { transform: rotate(11deg) translate(-14px, 8px); }
-
-.tools {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-top: 20px;
-    padding: 16px;
-    border-radius: 18px;
-    background: var(--white);
-    border: 1px solid var(--line);
-}
-
-.search { position: relative; display: flex; align-items: center; }
-
-.search-icon { position: absolute; inset-inline-start: 14px; width: 20px; height: 20px; color: var(--ink-3); pointer-events: none; }
-
-.search-input {
-    width: 100%;
-    height: 50px;
-    padding-inline: 44px 16px;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    background: #fdfdf8;
-    color: var(--ink);
-    font: inherit;
-    font-size: 15px;
-    outline: none;
-    appearance: none;
-}
-
-.search-input::placeholder { color: var(--ink-3); }
-.search-input:focus { border-color: var(--green-2); background: #fff; }
-.search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
-
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-
-.chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    min-height: 40px;
-    padding: 8px 15px;
-    border-radius: 14px;
-    border: 1px solid var(--line);
-    background: var(--white);
-    color: var(--ink);
-    font: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.chip:hover { border-color: var(--green-2); }
-.chip.is-on { background: var(--green); border-color: var(--green); color: var(--cream); }
-.chip-count { font-size: 12px; color: var(--ink-3); }
-.chip.is-on .chip-count { color: rgba(250, 250, 243, 0.72); }
-
-.count { margin: 0; font-size: 12.5px; color: var(--ink-2); }
-
-.section { margin-top: 32px; }
-
-.section-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 0 0 16px;
-    flex-wrap: wrap;
-}
-
-.section-tools { display: flex; align-items: center; gap: 8px; }
-
-.sec-progress {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--green);
-    background: var(--tint);
-    border-radius: 999px;
-    padding: 4px 10px;
-}
-
-.share-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    min-height: 32px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--white);
-    color: var(--ink-2);
-    font: inherit;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.share-btn:hover { border-color: var(--green-2); color: var(--green); }
-.share-icon { width: 15px; height: 15px; }
-
-.section-title {
-    margin: 0;
-    font-family: 'CrsAlex', system-ui, sans-serif;
-    font-size: 24px;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-}
-
-.grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-
-.card {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: 16px;
-    border-radius: 18px;
-    background: var(--white);
-    border: 1px solid var(--line);
-}
-
-.card-head { display: flex; align-items: flex-start; gap: 12px; }
-
-.cover { flex: 0 0 auto; width: 112px; height: 63px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line); background: var(--tint); }
-
-.cover.is-empty {
-    display: grid;
-    place-items: center;
-    background: repeating-linear-gradient(135deg, #f2f2e8, #f2f2e8 6px, #fafaf3 6px, #fafaf3 12px);
-}
-
-.cover.is-empty .play-icon { width: 20px; height: 20px; color: var(--ink-3); }
-
-.card-titles { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-
-.card-title { margin: 0; font-family: 'CrsAlex', system-ui, sans-serif; font-size: 17px; line-height: 1.3; }
-.card-sub { margin: 0; font-size: 12px; color: var(--ink-2); }
-
-.player { border-radius: 14px; }
-.player.is-empty,
-.player .launch {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    min-height: 84px;
-    padding: 12px;
-    border-radius: 14px;
-    font: inherit;
-    color: var(--ink);
-    text-align: start;
-}
-
-.player.is-empty { justify-content: center; border: 1.5px dashed rgba(35, 40, 48, 0.2); background: #f7f7ee; color: var(--ink-2); font-size: 13px; }
-
-.player.is-empty .play-icon,
-.launch-art {
-    flex: 0 0 auto;
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    padding: 4px;
-    border-radius: 999px;
-    background: var(--tint);
-    color: var(--green);
-}
-
-.launch {
-    border: 1px solid var(--line);
-    background: var(--tint);
-    cursor: pointer;
-    text-decoration: none;
-}
-
-.launch:hover { border-color: var(--green-2); }
-.launch-art { width: 64px; height: 40px; border-radius: 10px; background: var(--white); padding: 0; }
-.launch-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.launch-title { font-size: 13.5px; font-weight: 700; }
-.launch-meta { font-size: 11.5px; color: var(--ink-2); }
-
-video.player-video { width: 100%; max-width: 100%; margin: 0 auto; border-radius: 14px; display: block;
-    background: #000; image-rendering: auto; filter: none; }
-
-.docs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-
-.doc {
-    display: flex;
-    align-items: stretch;
-    gap: 4px;
-    padding: 0;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    background: var(--white);
-    overflow: hidden;
-}
-
-.doc-link {
-    display: flex;
-    flex: 1 1 auto;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 10px;
-    color: inherit;
-    text-decoration: none;
-    min-width: 0;
-}
-
-.doc-link:hover { background: #f7f8ef; }
-
-.doc-dl {
-    flex: 0 0 auto;
-    display: grid;
-    place-items: center;
-    width: 42px;
-    border-inline-start: 1px solid var(--line);
-    color: var(--green);
-    text-decoration: none;
-}
-
-.doc-dl:hover { background: var(--tint); }
-.dl-icon { width: 20px; height: 20px; }
-
-.doc.is-pending { border-style: dashed; background: #fbfbf5; }
-
-.doc-badge { flex: 0 0 auto; padding: 3px 6px; border-radius: 6px; background: var(--tint); color: var(--green); font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; }
-.doc.is-pending .doc-badge { background: #f0efe6; color: var(--ink-3); }
-
-.doc-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
-.doc-title { font-size: 13.5px; font-weight: 700; line-height: 1.5; }
-.doc-meta { font-size: 11.5px; color: var(--ink-2); white-space: nowrap; }
-
-.doc-open {
-    flex: 0 0 auto;
-    display: inline-flex;
-    margin-inline-start: auto;
-    align-items: center;
-    justify-content: center;
-    min-height: 32px;
-    padding: 6px 11px;
-    border-radius: 10px;
-    background: var(--tint);
-    color: var(--green);
-    font-size: 11.5px;
-    font-weight: 700;
-    line-height: 1;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.doc-open:hover { background: #e2ecd4; }
-.doc-soon { flex: 0 0 auto; font-size: 11.5px; color: var(--ink-3); }
-
-.empty { display: none; margin-top: 24px; padding: 28px 20px; border-radius: 18px; border: 1px solid var(--line); background: var(--white); }
-.empty.is-on { display: block; }
-.empty-title { margin: 0 0 8px; font-family: 'CrsAlex', system-ui, sans-serif; font-size: 16px; }
-.empty-text { margin: 0 0 12px; font-size: 13px; color: var(--ink-2); }
-
-.closing { margin-top: 40px; font-size: 12.5px; color: var(--ink-2); }
-
-@media (min-width: 720px) {
-    body { padding: 32px 24px 56px; }
-    .hero { padding: 40px 36px 34px; }
-    .grid { grid-template-columns: 1fr 1fr; }
-    .section-title { font-size: 26px; }
-}
-
-@media (min-width: 900px) {
-    .hero { grid-template-columns: 1.2fr 0.8fr; align-items: center; padding: 44px 40px 40px; }
-    .hero-art { display: flex; align-items: center; justify-content: center; }
-}
-
-/* Enlarged player */
-.player-bar { display: flex; gap: 8px; margin-top: 8px; }
-
-.zoom-open,
-.zoom-bar button {
-    font: inherit;
-    font-size: 13px;
-    padding: 7px 14px;
-    border-radius: 999px;
-    border: 1px solid rgba(35, 40, 48, 0.18);
-    background: var(--white);
-    color: var(--ink);
-    cursor: pointer;
-}
-
-.zoom-open:hover,
-.zoom-bar button:hover { background: var(--tint); }
-
-.zoom[hidden] { display: none; }
-
-.zoom {
-    position: fixed;
-    inset: 0;
-    z-index: 900;
-    display: flex;
-    flex-direction: column;
-    background: #0c100a;
-}
-
-body.is-zoomed { overflow: hidden; }
-
-.zoom-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 10px 12px;
-    background: #151b12;
-    color: #f3f6ee;
-}
-
-.zoom-bar button { background: #f3f6ee; border-color: transparent; }
-
-.zoom-level { min-width: 3.4em; text-align: center; font-size: 13px; color: #f3f6ee; }
-
-.zoom-stage {
-    flex: 1 1 auto;
-    overflow: auto;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
-    background: #000;
-    touch-action: none;
-    cursor: grab;
-    direction: ltr; /* panning maths is left-to-right even on an RTL page */
-}
-
-.zoom-stage video {
-    display: block;
-    width: 100%;
-    max-width: none;
-    height: auto;
-    margin: 0 auto;
-    background: #000;
-    /* zooming is the whole point here, so keep the pixels crisp instead of blurring them */
-    image-rendering: pixelated;
-    filter: none;
-}
-
-.search-kbd {
-    position: absolute;
-    inset-inline-end: 12px;
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 7px;
-    border: 1px solid var(--line);
-    background: #fff;
-    color: var(--ink-3);
-    font-size: 12px;
-    font-family: inherit;
-    pointer-events: none;
-}
-
-@media (max-width: 719px) { .search-kbd { display: none; } }
-
-/* Phones: compact hero, and the search + sections stay reachable while scrolling. */
-@media (max-width: 719px) {
-    body { padding: 12px 12px 40px; }
-    .hero { padding: 18px 16px 16px; border-radius: 18px; gap: 0; }
-    .hero h1 { font-size: 26px; line-height: 1.2; }
-    .lede { display: none; }
-    .eyebrow { margin-bottom: 8px; }
-    .stats { margin-top: 12px; gap: 6px; }
-    .stat { padding: 5px 11px; font-size: 12px; }
-    .tools {
-        position: sticky;
-        top: 0;
-        z-index: 60;
-        margin-top: 12px;
-        padding: 10px;
-        gap: 8px;
-        border-radius: 14px;
-        background: rgba(255, 255, 255, 0.97);
-        box-shadow: 0 6px 18px rgba(35, 40, 48, 0.08);
-    }
-    .search-input { height: 44px; }
-    .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip { flex: 0 0 auto; min-height: 36px; padding: 6px 12px; font-size: 13px; }
-    .count { display: none; }
-    .section { margin-top: 26px; }
-    .section-title { font-size: 21px; }
-}
-</style>
+<style>@font-face{font-family:'CrsCairo';src:url('assets/fonts/cairo-400.woff2') format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'CrsCairo';src:url('assets/fonts/cairo-700.woff2') format('woff2');font-weight:700;font-display:swap}@font-face{font-family:'CrsAlex';src:url('assets/fonts/alexandria-700.woff2') format('woff2');font-weight:700;font-display:swap}:root{--cream:#fafaf3;--ink:#232830;--ink-2:rgba(35,40,48,0.62);--ink-3:rgba(35,40,48,0.38);--green:#2f4526;--green-2:#6b8e4e;--lime:#d3e87a;--tint:#eef3e4;--line:rgba(35,40,48,0.14);--white:#ffffff}*{box-sizing:border-box}[hidden]{display:none !important}html,body{margin:0;background:var(--cream);color:var(--ink);font-family:'CrsCairo','Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15px;line-height:1.7;-webkit-text-size-adjust:100%}body{padding:24px 16px 48px}main,.hero,.tools,.closing{max-width:1040px;margin-inline:auto}.hero{position:relative;display:grid;grid-template-columns:1fr;gap:24px;overflow:hidden;border-radius:24px;padding:32px 24px 28px;background:radial-gradient(120% 140% at 88% 8%,rgba(211,232,122,0.22) 0%,rgba(211,232,122,0) 55%),linear-gradient(155deg,#22371f 0%,#2f4526 52%,#3d5a2d 100%);color:#fff}.eyebrow{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:0.06em;color:var(--lime)}.hero h1{margin:0;font-family:'CrsAlex',system-ui,sans-serif;font-size:clamp(30px,8vw,46px);line-height:1.16;letter-spacing:-0.015em}.hero h1 span{color:var(--lime)}.lede{margin:16px 0 0;max-width:46ch;font-size:15px;line-height:1.85;color:rgba(255,255,255,0.82)}.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.stat{display:inline-flex;align-items:baseline;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);font-size:13px}.stat b{font-family:'CrsAlex',system-ui,sans-serif;font-size:15px;color:var(--lime)}.stat.is-quiet{background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.75)}.stat.is-quiet b{color:rgba(255,255,255,0.85)}.hero-art{display:none}.art-card{display:flex;flex-direction:column;gap:10px;width:104px;height:138px;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,0.2);background:linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0.04))}.art-card b{font-family:'CrsAlex',system-ui,sans-serif;font-size:26px;line-height:1;color:var(--lime)}.art-card i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,0.22)}.art-card i:last-child{width:62%}.art-1{transform:rotate(-11deg) translate(14px,8px)}.art-2{position:relative;z-index:2;transform:translateY(-8px);background:linear-gradient(180deg,rgba(211,232,122,0.24),rgba(255,255,255,0.06))}.art-3{transform:rotate(11deg) translate(-14px,8px)}.tools{display:flex;flex-direction:column;gap:14px;margin-top:20px;padding:16px;border-radius:18px;background:var(--white);border:1px solid var(--line)}.search{position:relative;display:flex;align-items:center}.search-icon{position:absolute;inset-inline-start:14px;width:20px;height:20px;color:var(--ink-3);pointer-events:none}.search-input{width:100%;height:50px;padding-inline:44px 16px;border-radius:12px;border:1px solid var(--line);background:#fdfdf8;color:var(--ink);font:inherit;font-size:15px;outline:none;appearance:none}.search-input::placeholder{color:var(--ink-3)}.search-input:focus{border-color:var(--green-2);background:#fff}.search-input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 15px;border-radius:14px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}.chip:hover{border-color:var(--green-2)}.chip.is-on{background:var(--green);border-color:var(--green);color:var(--cream)}.chip-count{font-size:12px;color:var(--ink-3)}.chip.is-on .chip-count{color:rgba(250,250,243,0.72)}.count{margin:0;font-size:12.5px;color:var(--ink-2)}.section{margin-top:32px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;flex-wrap:wrap}.section-tools{display:flex;align-items:center;gap:8px}.sec-progress{font-size:12.5px;font-weight:700;color:var(--green);background:var(--tint);border-radius:999px;padding:4px 10px}.share-btn{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink-2);font:inherit;font-size:12px;cursor:pointer}.share-btn:hover{border-color:var(--green-2);color:var(--green)}.share-icon{width:15px;height:15px}.section-title{margin:0;font-family:'CrsAlex',system-ui,sans-serif;font-size:24px;line-height:1.25;letter-spacing:-0.01em}.grid{display:grid;grid-template-columns:1fr;gap:16px}.card{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:18px;background:var(--white);border:1px solid var(--line)}.card-head{display:flex;align-items:flex-start;gap:12px}.cover{flex:0 0 auto;width:112px;height:63px;border-radius:10px;object-fit:cover;border:1px solid var(--line);background:var(--tint)}.cover.is-empty{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#f2f2e8,#f2f2e8 6px,#fafaf3 6px,#fafaf3 12px)}.cover.is-empty .play-icon{width:20px;height:20px;color:var(--ink-3)}.card-titles{display:flex;flex-direction:column;gap:2px;min-width:0}.card-title{margin:0;font-family:'CrsAlex',system-ui,sans-serif;font-size:17px;line-height:1.3}.card-sub{margin:0;font-size:12px;color:var(--ink-2)}.player{border-radius:14px}.player.is-empty,.player .launch{display:flex;align-items:center;gap:10px;width:100%;min-height:84px;padding:12px;border-radius:14px;font:inherit;color:var(--ink);text-align:start}.player.is-empty{justify-content:center;border:1.5px dashed rgba(35,40,48,0.2);background:#f7f7ee;color:var(--ink-2);font-size:13px}.player.is-empty .play-icon,.launch-art{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;padding:4px;border-radius:999px;background:var(--tint);color:var(--green)}.launch{border:1px solid var(--line);background:var(--tint);cursor:pointer;text-decoration:none}.launch:hover{border-color:var(--green-2)}.launch-art{width:64px;height:40px;border-radius:10px;background:var(--white);padding:0}.launch-text{display:flex;flex-direction:column;gap:1px;min-width:0}.launch-title{font-size:13.5px;font-weight:700}.launch-meta{font-size:11.5px;color:var(--ink-2)}video.player-video{width:100%;max-width:100%;margin:0 auto;border-radius:14px;display:block;background:#000;image-rendering:auto;filter:none}.docs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.doc{display:flex;align-items:stretch;gap:4px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--white);overflow:hidden}.doc-link{display:flex;flex:1 1 auto;align-items:center;gap:8px;padding:10px 10px;color:inherit;text-decoration:none;min-width:0}.doc-link:hover{background:#f7f8ef}.doc-dl{flex:0 0 auto;display:grid;place-items:center;width:42px;border-inline-start:1px solid var(--line);color:var(--green);text-decoration:none}.doc-dl:hover{background:var(--tint)}.dl-icon{width:20px;height:20px}.doc.is-pending{border-style:dashed;background:#fbfbf5}.doc-badge{flex:0 0 auto;padding:3px 6px;border-radius:6px;background:var(--tint);color:var(--green);font-size:9.5px;font-weight:700;letter-spacing:0.06em}.doc.is-pending .doc-badge{background:#f0efe6;color:var(--ink-3)}.doc-text{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}.doc-title{font-size:13.5px;font-weight:700;line-height:1.5}.doc-meta{font-size:11.5px;color:var(--ink-2);white-space:nowrap}.doc-open{flex:0 0 auto;display:inline-flex;margin-inline-start:auto;align-items:center;justify-content:center;min-height:32px;padding:6px 11px;border-radius:10px;background:var(--tint);color:var(--green);font-size:11.5px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap}.doc-open:hover{background:#e2ecd4}.doc-soon{flex:0 0 auto;font-size:11.5px;color:var(--ink-3)}.empty{display:none;margin-top:24px;padding:28px 20px;border-radius:18px;border:1px solid var(--line);background:var(--white)}.empty.is-on{display:block}.empty-title{margin:0 0 8px;font-family:'CrsAlex',system-ui,sans-serif;font-size:16px}.empty-text{margin:0 0 12px;font-size:13px;color:var(--ink-2)}.closing{margin-top:40px;font-size:12.5px;color:var(--ink-2)}@media (min-width:720px){body{padding:32px 24px 56px}.hero{padding:40px 36px 34px}.grid{grid-template-columns:1fr 1fr}.section-title{font-size:26px}}@media (min-width:900px){.hero{grid-template-columns:1.2fr 0.8fr;align-items:center;padding:44px 40px 40px}.hero-art{display:flex;align-items:center;justify-content:center}}.player-bar{display:flex;gap:8px;margin-top:8px}.zoom-open,.zoom-bar button{font:inherit;font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid rgba(35,40,48,0.18);background:var(--white);color:var(--ink);cursor:pointer}.zoom-open:hover,.zoom-bar button:hover{background:var(--tint)}.zoom[hidden]{display:none}.zoom{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;background:#0c100a}body.is-zoomed{overflow:hidden}.zoom-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:10px 12px;background:#151b12;color:#f3f6ee}.zoom-bar button{background:#f3f6ee;border-color:transparent}.zoom-level{min-width:3.4em;text-align:center;font-size:13px;color:#f3f6ee}.zoom-stage{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#000;touch-action:none;cursor:grab;direction:ltr}.zoom-stage video{display:block;width:100%;max-width:none;height:auto;margin:0 auto;background:#000;image-rendering:pixelated;filter:none}.search-kbd{position:absolute;inset-inline-end:12px;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--ink-3);font-size:12px;font-family:inherit;pointer-events:none}@media (max-width:719px){.search-kbd{display:none}}@media (max-width:719px){body{padding:12px 12px 40px}.hero{padding:18px 16px 16px;border-radius:18px;gap:0}.hero h1{font-size:26px;line-height:1.2}.lede{display:none}.eyebrow{margin-bottom:8px}.stats{margin-top:12px;gap:6px}.stat{padding:5px 11px;font-size:12px}.tools{position:sticky;top:0;z-index:60;margin-top:12px;padding:10px;gap:8px;border-radius:14px;background:rgba(255,255,255,0.97);box-shadow:0 6px 18px rgba(35,40,48,0.08)}.search-input{height:44px}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;min-height:36px;padding:6px 12px;font-size:13px}.count{display:none}.section{margin-top:26px}.section-title{font-size:21px}}[data-theme="dark"]{--cream:#12160e;--ink:#eef2e6;--ink-2:rgba(238,242,230,0.66);--ink-3:rgba(238,242,230,0.42);--green:#a8c98a;--green-2:#8fb46f;--lime:#d3e87a;--tint:#1d2617;--line:rgba(238,242,230,0.16);--white:#1a2015}[data-theme="dark"] body{background:var(--cream)}[data-theme="dark"] .hero{background:radial-gradient(120% 140% at 88% 8%,rgba(211,232,122,0.16) 0%,rgba(211,232,122,0) 55%),linear-gradient(155deg,#0e1409 0%,#182312 52%,#22301a 100%)}[data-theme="dark"] .card,[data-theme="dark"] .tools,[data-theme="dark"] .doc,[data-theme="dark"] .zoom-open,[data-theme="dark"] .zoom-bar button{background:var(--white)}[data-theme="dark"] .player .launch{background:var(--white)}[data-theme="dark"] .chip.is-on{background:var(--green);color:#10160c}[data-theme="dark"] .chip-count{color:var(--ink-3)}[data-theme="dark"] .player.is-empty{background:#161d11;border-color:rgba(238,242,230,0.18)}[data-theme="dark"] .search-input{color:var(--ink);background:#131810}[data-theme="dark"] .search-input:focus{background:#10150d}[data-theme="dark"] .search-kbd{background:rgba(238,242,230,0.12);color:var(--ink-2)}[data-theme="dark"] .doc{background:var(--white)}[data-theme="dark"] .doc-open,[data-theme="dark"] .doc-badge{color:var(--green)}[data-theme="dark"] .search-kbd{background:rgba(238,242,230,0.1);color:var(--ink-2)}.quick-row{display:flex;gap:8px;margin-top:12px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.quick-row::-webkit-scrollbar{display:none}.quick-btn{display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap;min-height:34px;padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink-2);font:inherit;font-size:13px;cursor:pointer;transition:background 0.15s ease,color 0.15s ease,border-color 0.15s ease}.quick-btn:hover{border-color:var(--green-2);color:var(--green)}.quick-btn.is-on,.quick-btn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--cream)}.qi-star{font-size:14px;line-height:1}.qi-moon{width:13px;height:13px;border-radius:50%;border:2px solid currentColor;box-shadow:inset -3px -2px 0 0 currentColor}.resume{max-width:1040px;margin:16px auto 0;padding:14px 16px 0;border-radius:18px;background:var(--tint);border:1px solid var(--line);overflow:hidden}.resume-inner{display:flex;align-items:center;gap:14px}.resume-text{min-width:0;flex:1}.resume-eyebrow{margin:0;font-size:11.5px;font-weight:700;letter-spacing:0.04em;color:var(--green-2)}.resume-title{margin:2px 0 0;font-family:'CrsAlex',system-ui,sans-serif;font-size:17px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.resume-meta{margin:2px 0 0;font-size:12px;color:var(--ink-2)}.resume-go{flex:none;min-height:42px;padding:8px 22px;border:0;border-radius:999px;background:var(--green);color:var(--cream);font:inherit;font-size:14px;font-weight:700;cursor:pointer}.resume-go:hover{background:var(--green-2)}.resume-track{height:3px;margin:12px -16px 0;background:rgba(35,40,48,0.1)}.resume-track i{display:block;height:100%;background:var(--green-2)}.card-actions{display:flex;flex-wrap:wrap;gap:6px}.card-actions .icon-btn{width:auto;height:30px;gap:5px;padding:0 11px;font-size:12px;color:var(--ink-2)}.icon-btn{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink-3);font:inherit;font-size:14px;line-height:1;cursor:pointer;transition:color 0.15s ease,background 0.15s ease,border-color 0.15s ease}.icon-btn:hover{color:var(--green);border-color:var(--green-2)}.icon-btn.is-on{background:var(--green);border-color:var(--green);color:var(--cream)}.fav-toggle.is-on{background:#e8c95a;border-color:#e8c95a;color:#4a3a06}.card.is-done .card-title::after{content:"";display:inline-block;width:7px;height:7px;margin-inline-start:8px;border-radius:50%;background:var(--green-2);vertical-align:middle}.card.is-fav{border-color:rgba(232,201,90,0.55)}body.only-fav .card:not(.is-fav){display:none}body.only-fav .section.is-quiet{display:none}.player-bar{flex-wrap:wrap;row-gap:6px}.pgroup{display:flex;flex-wrap:wrap;gap:6px;margin-inline-end:auto}.player-bar.is-sub{margin-top:6px}.pgroup-sub{display:flex;flex-wrap:wrap;gap:6px;margin-inline-end:auto}.pgroup-sub .pbtn{font-size:11.5px;min-height:30px;padding:4px 10px;color:var(--ink-2)}.pbtn{font:inherit;font-size:12.5px;min-height:34px;padding:5px 12px;border-radius:999px;border:1px solid rgba(35,40,48,0.16);background:var(--white);color:var(--ink);cursor:pointer}[data-theme="dark"] .pbtn{border-color:rgba(238,242,230,0.18)}.pbtn:hover{background:var(--tint);border-color:var(--green-2)}.pbtn-speed{min-width:52px;font-weight:700}.pbtn.done-toggle.is-on{background:var(--green);border-color:var(--green);color:var(--cream)}.resume-hint{font:inherit;font-size:12px;padding:5px 12px;border-radius:999px;border:1px dashed var(--green-2);background:transparent;color:var(--green-2);cursor:pointer}.next-offer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--tint);border:1px solid var(--line);font-size:13px}.next-text{flex:1;min-width:0}.next-go,.next-no{font:inherit;font-size:12.5px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer}.next-go{background:var(--green);border-color:var(--green);color:var(--cream);font-weight:700}.toast{position:fixed;inset-inline:0;bottom:20px;margin-inline:auto;width:max-content;max-width:min(92vw,420px);padding:11px 20px;border-radius:999px;background:var(--green);color:var(--cream);font-size:13.5px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,0.22);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity 0.22s ease,transform 0.22s ease;z-index:950}.toast.is-on{opacity:1;transform:translateY(0)}.sec-progress{font-variant-numeric:tabular-nums}.sec-progress.is-full{background:var(--green);color:var(--cream)}@media (prefers-reduced-motion:reduce){.toast,.quick-btn,.icon-btn{transition:none}}[data-accent="blue"]{--green:#1f3f63;--green-2:#4a7fa8;--lime:#a8d8ef;--tint:#e6f0f6}[data-accent="plum"]{--green:#452a4f;--green-2:#8a5fa3;--lime:#e6c8f2;--tint:#f2e8f6}[data-theme="dark"][data-accent="blue"]{--green:#9cc4e2;--green-2:#6d9fc4;--lime:#a8d8ef;--tint:#16232e}[data-theme="dark"][data-accent="plum"]{--green:#cba8dd;--green-2:#a481b8;--lime:#e6c8f2;--tint:#241a2b}.qi-dot{width:12px;height:12px;border-radius:50%;background:var(--green-2);border:2px solid var(--green)}.note-toggle.has-note{color:var(--green);border-color:var(--green-2)}.note-box{margin-top:2px}.note-area{width:100%;min-height:84px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:inherit;font-size:13.5px;line-height:1.8;resize:vertical}.note-area:focus{outline:2px solid var(--green-2);outline-offset:1px}body.is-focus{padding-top:8px}body.is-focus .hero,body.is-focus .tools,body.is-focus .resume,body.is-focus .closing,body.is-focus .section:not(.is-focus-section),body.is-focus .is-focus-section .card:not(.is-focus-card),body.is-focus .is-focus-card .card-actions,body.is-focus .is-focus-card .docs{display:none !important}body.is-focus .is-focus-section{margin-top:0}body.is-focus .is-focus-card{border:0;background:transparent;padding:0}body.is-focus .is-focus-card .card-head{display:none}body.is-focus .is-focus-card .player-video{max-height:calc(100vh - 140px)}.focus-exit{position:fixed;inset-inline:0;bottom:14px;margin-inline:auto;width:max-content;padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink-2);font:inherit;font-size:12.5px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,0.16);z-index:920}body.is-modal{overflow:hidden}.modal{position:fixed;inset:0;z-index:940;display:flex;align-items:flex-end;justify-content:center;background:rgba(12,16,10,0.52);backdrop-filter:blur(2px)}.modal-sheet{width:100%;max-width:640px;max-height:88vh;display:flex;flex-direction:column;border-radius:22px 22px 0 0;background:var(--cream);color:var(--ink);box-shadow:0 -18px 40px rgba(0,0,0,0.28);animation:sheet-in 0.22s ease}@keyframes sheet-in{from{transform:translateY(24px);opacity:0.6}to{transform:none;opacity:1}}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 12px;border-bottom:1px solid var(--line)}.modal-title{margin:0;font-family:'CrsAlex',system-ui,sans-serif;font-size:19px}.modal-close{font:inherit;font-size:13px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink-2);cursor:pointer}.modal-body{padding:16px 18px 26px;overflow-y:auto}.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat-cell{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:16px;background:var(--tint);border:1px solid var(--line)}.stat-cell-label{font-size:12px;color:var(--ink-2)}.stat-cell-value{font-family:'CrsAlex',system-ui,sans-serif;font-size:18px}.exam-note{margin:0 0 14px;font-size:13px;color:var(--ink-2)}.exam-h3{margin:18px 0 8px;font-family:'CrsAlex',system-ui,sans-serif;font-size:15px}.exam-list{display:flex;flex-direction:column;gap:8px}.exam-row{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:inherit;font-size:13.5px;text-align:start;text-decoration:none;cursor:pointer}.exam-row:hover{border-color:var(--green-2)}.exam-badge{flex:none;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--tint);color:var(--green)}.exam-badge.is-video{background:rgba(211,232,122,0.28)}.exam-title{flex:1;min-width:0}.exam-go{flex:none;font-size:12px;font-weight:700;color:var(--green-2)}.achievement-canvas{width:100%;height:auto;border-radius:18px;display:block}.ach-actions{display:flex;gap:8px;margin-top:12px}.ach-actions button{font:inherit;font-size:13px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer}.ach-actions .next-go{background:var(--green);border-color:var(--green);color:var(--cream);font-weight:700}@media (min-width:720px){.modal{align-items:center}.modal-sheet{border-radius:22px}}body.is-reading{overflow:hidden}.reader{position:fixed;inset:0;z-index:930;display:flex;flex-direction:column;background:var(--cream);color:var(--ink)}.reader-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--white);flex:none}.reader-titles{min-width:0}.reader-eyebrow{margin:0;font-size:10.5px;font-weight:700;letter-spacing:0.05em;color:var(--green-2)}.reader-title{margin:0;font-family:'CrsAlex',system-ui,sans-serif;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.reader-actions{display:flex;align-items:center;gap:6px;flex:none}.rbtn{font:inherit;font-size:12.5px;min-height:32px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--cream);color:var(--ink);cursor:pointer}.rbtn:hover{border-color:var(--green-2);color:var(--green)}.reader-close{background:var(--green);border-color:var(--green);color:var(--cream);font-weight:700}.reader-docs{display:flex;gap:6px;padding:8px 14px 0;overflow-x:auto;flex:none}.reader-docs:empty{display:none}.rchip{font:inherit;font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink-2);cursor:pointer;white-space:nowrap}.rchip.is-on{background:var(--green);border-color:var(--green);color:var(--cream)}.reader-split{flex:1;min-height:0;display:grid;grid-template-rows:auto 1fr;gap:8px;padding:10px 14px 14px}.reader-video{display:flex;align-items:center;justify-content:center;background:#0b0f08;border-radius:14px;overflow:hidden}.reader-video video{display:block;width:100%;max-width:100%;max-height:34vh;margin-inline:auto}.reader-no-video{padding:14px;color:rgba(255,255,255,0.72);font-size:12.5px;text-align:center}.reader-doc{display:flex;flex-direction:column;min-height:0;border-radius:14px;border:1px solid var(--line);background:var(--white);overflow:hidden}.doc-stage{flex:1;min-height:0;overflow:auto;touch-action:none;-webkit-overflow-scrolling:touch;background:#f1f2ea}[data-theme="dark"] .doc-stage{background:#0f130c}.doc-page{display:block;width:100%;height:auto;margin:0 auto;image-rendering:auto}.doc-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-top:1px solid var(--line);background:var(--white);flex:none}.doc-count{font-size:12.5px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}@media (min-width:900px){.reader-split{grid-template-rows:1fr;grid-template-columns:1.1fr 0.9fr}.reader-video video{max-height:72vh}}.pomo{position:fixed;inset-inline-start:14px;bottom:14px;z-index:925;display:none;min-width:190px;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--white);box-shadow:0 14px 34px rgba(0,0,0,0.2)}.pomo.is-on{display:block}.pomo-row{display:flex;align-items:center;gap:8px}.pomo-row + .pomo-row{margin-top:10px}.pomo-label{font-size:11.5px;color:var(--ink-2)}.pomo-time{margin-inline-start:auto;font-family:'CrsAlex',system-ui,sans-serif;font-size:22px;font-variant-numeric:tabular-nums;color:var(--green)}.pomo.is-run .pomo-time{color:var(--green-2)}.pomo-btn{flex:1;font:inherit;font-size:12px;padding:6px 8px;border-radius:999px;border:1px solid var(--line);background:var(--cream);color:var(--ink);cursor:pointer}.pomo-btn:hover{border-color:var(--green-2);color:var(--green)}.play-all{font-weight:700}.week-chart{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin-bottom:14px;padding:12px 10px 8px;border-radius:16px;background:var(--tint);border:1px solid var(--line)}.week-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.week-num{font-size:10.5px;color:var(--ink-2);height:13px}.week-bar{width:100%;max-width:26px;border-radius:6px 6px 3px 3px;background:var(--green-2)}.week-bar.is-empty{background:rgba(35,40,48,0.14)}[data-theme="dark"] .week-bar.is-empty{background:rgba(238,242,230,0.16)}.week-day{font-size:10px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}</style>
 </head>
 <body>
 <header class="hero">
@@ -541,13 +56,13 @@ body.is-zoomed { overflow: hidden; }
 <section class="section" id="s-lectures" data-section="lectures">
 <div class="section-head"><h2 class="section-title">المحاضرات</h2></div>
 <div class="grid">
-<article class="card" id="c-3" data-key="محاضرة 1" data-search="محاضرة 1  ملزمة محاضرة 1 نموذج إجابة ورقي 1"><div class="card-head"><img class="cover" src="assets/covers/poster-6.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">محاضرة 1</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/JDxwqpurCCsU/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=JDxwqpurCCsU"><button type="button" class="launch" aria-label="شغّل محاضرة 1"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">محاضرة 1</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div><ul class="docs"><li class="doc"><a class="doc-link" href="files/lecture-1-handout.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 1</span><span class="doc-meta">14 صفحة · <bdi>1.4 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-1-handout.pdf" download aria-label="حمّل ملزمة محاضرة 1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="doc"><a class="doc-link" href="files/lecture-1-answers.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 1</span><span class="doc-meta">4 صفحة · <bdi>658 KB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-1-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
-<article class="card" id="c-4" data-key="حصه 2" data-search="حصه 2  ملزمة محاضرة 2 نموذج إجابة ورقي 2"><div class="card-head"><img class="cover" src="assets/covers/poster-10.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 2</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/XoQAEojgXy3V/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=XoQAEojgXy3V"><button type="button" class="launch" aria-label="شغّل حصه 2"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">حصه 2</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div><ul class="docs"><li class="doc"><a class="doc-link" href="files/lecture-2-handout.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 2</span><span class="doc-meta">15 صفحة · <bdi>1.9 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-2-handout.pdf" download aria-label="حمّل ملزمة محاضرة 2"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="doc"><a class="doc-link" href="files/lecture-2-answers.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 2</span><span class="doc-meta">6 صفحة · <bdi>684 KB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-2-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 2"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
-<article class="card" id="c-5" data-key="حصه 3" data-search="حصه 3  ملزمة محاضرة 3 نموذج إجابة ورقي 3"><div class="card-head"><img class="cover" src="assets/covers/poster-15.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 3</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/d7YLD3F9OuxG/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=d7YLD3F9OuxG"><button type="button" class="launch" aria-label="شغّل حصه 3"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">حصه 3</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div><ul class="docs"><li class="doc"><a class="doc-link" href="files/lecture-3-handout.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 3</span><span class="doc-meta">16 صفحة · <bdi>1.9 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-3-handout.pdf" download aria-label="حمّل ملزمة محاضرة 3"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="doc"><a class="doc-link" href="files/lecture-3-answers.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 3</span><span class="doc-meta">5 صفحة · <bdi>617 KB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-3-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 3"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
-<article class="card" id="c-6" data-key="حصه 4" data-search="حصه 4  ملزمة محاضرة 4 نموذج إجابة ورقي 4"><div class="card-head"><img class="cover" src="assets/covers/poster-20.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 4</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/9xAZyyqH5N8b/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=9xAZyyqH5N8b"><button type="button" class="launch" aria-label="شغّل حصه 4"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">حصه 4</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div><ul class="docs"><li class="doc"><a class="doc-link" href="files/lecture-4-handout.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 4</span><span class="doc-meta">18 صفحة · <bdi>2.4 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-4-handout.pdf" download aria-label="حمّل ملزمة محاضرة 4"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="doc"><a class="doc-link" href="files/lecture-4-answers.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 4</span><span class="doc-meta">8 صفحة · <bdi>1.0 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-4-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 4"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
-<article class="card" id="c-7" data-key="حصه 5" data-search="حصه 5  ملزمة محاضرة 5 نموذج إجابة ورقي 5"><div class="card-head"><img class="cover" src="assets/covers/poster-25.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 5</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/D76xRKza5jWT/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=D76xRKza5jWT"><button type="button" class="launch" aria-label="شغّل حصه 5"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">حصه 5</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div><ul class="docs"><li class="doc"><a class="doc-link" href="files/lecture-5-handout.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 5</span><span class="doc-meta">16 صفحة · <bdi>1.4 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-5-handout.pdf" download aria-label="حمّل ملزمة محاضرة 5"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="doc"><a class="doc-link" href="files/lecture-5-answers.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 5</span><span class="doc-meta">6 صفحة · <bdi>1.2 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-5-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 5"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
-<article class="card" id="c-8" data-key="حصة 6" data-search="حصة 6  ملزمة محاضرة 6 نموذج إجابة ورقي 6"><div class="card-head"><img class="cover" src="assets/covers/poster-30.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصة 6</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/CPtxNYeQXXTl/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=CPtxNYeQXXTl"><button type="button" class="launch" aria-label="شغّل حصة 6"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">حصة 6</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div><ul class="docs"><li class="doc is-pending"><span class="doc-link"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 6</span><span class="doc-meta">مش موجود في القناة</span></span><span class="doc-soon">ناقص</span></span></li><li class="doc"><a class="doc-link" href="files/lecture-6-answers.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 6</span><span class="doc-meta">6 صفحة · <bdi>752 KB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-6-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 6"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
-<article class="card" id="c-9" data-key="حصه 7" data-search="حصه 7  ملزمة محاضرة 7 نموذج إجابة ورقي 7"><div class="card-head"><img class="cover" src="assets/covers/poster-35.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 7</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/8BD82JAPa8Gz/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=8BD82JAPa8Gz"><button type="button" class="launch" aria-label="شغّل حصه 7"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">حصه 7</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div><ul class="docs"><li class="doc"><a class="doc-link" href="files/lecture-7-handout.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 7</span><span class="doc-meta">20 صفحة · <bdi>2.3 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-7-handout.pdf" download aria-label="حمّل ملزمة محاضرة 7"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="doc"><a class="doc-link" href="files/lecture-7-answers.pdf" target="_blank" rel="noopener"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 7</span><span class="doc-meta">7 صفحة · <bdi>1.2 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-7-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 7"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
+<article class="card" id="c-3" data-key="محاضرة 1" data-search="محاضرة 1  ملزمة محاضرة 1 نموذج إجابة ورقي 1"><div class="card-head"><img class="cover" src="assets/covers/poster-6.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">محاضرة 1</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/JDxwqpurCCsU/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=JDxwqpurCCsU"><button type="button" class="launch" aria-label="شغّل محاضرة 1"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">محاضرة 1</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div><ul class="docs"><li class="doc"><a class="doc-link" href="files/lecture-1-handout.pdf" target="_blank" rel="noopener" data-doc="lecture-1-handout" data-pages="14" data-title="ملزمة محاضرة 1"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 1</span><span class="doc-meta">14 صفحة · <bdi>1.4 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-1-handout.pdf" download aria-label="حمّل ملزمة محاضرة 1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="doc"><a class="doc-link" href="files/lecture-1-answers.pdf" target="_blank" rel="noopener" data-doc="lecture-1-answers" data-pages="4" data-title="نموذج إجابة ورقي 1"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 1</span><span class="doc-meta">4 صفحة · <bdi>658 KB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-1-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
+<article class="card" id="c-4" data-key="حصه 2" data-search="حصه 2  ملزمة محاضرة 2 نموذج إجابة ورقي 2"><div class="card-head"><img class="cover" src="assets/covers/poster-10.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 2</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/XoQAEojgXy3V/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=XoQAEojgXy3V"><button type="button" class="launch" aria-label="شغّل حصه 2"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">حصه 2</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div><ul class="docs"><li class="doc"><a class="doc-link" href="files/lecture-2-handout.pdf" target="_blank" rel="noopener" data-doc="lecture-2-handout" data-pages="15" data-title="ملزمة محاضرة 2"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 2</span><span class="doc-meta">15 صفحة · <bdi>1.9 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-2-handout.pdf" download aria-label="حمّل ملزمة محاضرة 2"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="doc"><a class="doc-link" href="files/lecture-2-answers.pdf" target="_blank" rel="noopener" data-doc="lecture-2-answers" data-pages="6" data-title="نموذج إجابة ورقي 2"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 2</span><span class="doc-meta">6 صفحة · <bdi>684 KB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-2-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 2"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
+<article class="card" id="c-5" data-key="حصه 3" data-search="حصه 3  ملزمة محاضرة 3 نموذج إجابة ورقي 3"><div class="card-head"><img class="cover" src="assets/covers/poster-15.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 3</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/d7YLD3F9OuxG/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=d7YLD3F9OuxG"><button type="button" class="launch" aria-label="شغّل حصه 3"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">حصه 3</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div><ul class="docs"><li class="doc"><a class="doc-link" href="files/lecture-3-handout.pdf" target="_blank" rel="noopener" data-doc="lecture-3-handout" data-pages="16" data-title="ملزمة محاضرة 3"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 3</span><span class="doc-meta">16 صفحة · <bdi>1.9 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-3-handout.pdf" download aria-label="حمّل ملزمة محاضرة 3"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="doc"><a class="doc-link" href="files/lecture-3-answers.pdf" target="_blank" rel="noopener" data-doc="lecture-3-answers" data-pages="5" data-title="نموذج إجابة ورقي 3"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 3</span><span class="doc-meta">5 صفحة · <bdi>617 KB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-3-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 3"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
+<article class="card" id="c-6" data-key="حصه 4" data-search="حصه 4  ملزمة محاضرة 4 نموذج إجابة ورقي 4"><div class="card-head"><img class="cover" src="assets/covers/poster-20.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 4</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/9xAZyyqH5N8b/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=9xAZyyqH5N8b"><button type="button" class="launch" aria-label="شغّل حصه 4"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">حصه 4</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div><ul class="docs"><li class="doc"><a class="doc-link" href="files/lecture-4-handout.pdf" target="_blank" rel="noopener" data-doc="lecture-4-handout" data-pages="18" data-title="ملزمة محاضرة 4"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 4</span><span class="doc-meta">18 صفحة · <bdi>2.4 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-4-handout.pdf" download aria-label="حمّل ملزمة محاضرة 4"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="doc"><a class="doc-link" href="files/lecture-4-answers.pdf" target="_blank" rel="noopener" data-doc="lecture-4-answers" data-pages="8" data-title="نموذج إجابة ورقي 4"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 4</span><span class="doc-meta">8 صفحة · <bdi>1.0 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-4-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 4"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
+<article class="card" id="c-7" data-key="حصه 5" data-search="حصه 5  ملزمة محاضرة 5 نموذج إجابة ورقي 5"><div class="card-head"><img class="cover" src="assets/covers/poster-25.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 5</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/D76xRKza5jWT/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=D76xRKza5jWT"><button type="button" class="launch" aria-label="شغّل حصه 5"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">حصه 5</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div><ul class="docs"><li class="doc"><a class="doc-link" href="files/lecture-5-handout.pdf" target="_blank" rel="noopener" data-doc="lecture-5-handout" data-pages="16" data-title="ملزمة محاضرة 5"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 5</span><span class="doc-meta">16 صفحة · <bdi>1.4 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-5-handout.pdf" download aria-label="حمّل ملزمة محاضرة 5"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="doc"><a class="doc-link" href="files/lecture-5-answers.pdf" target="_blank" rel="noopener" data-doc="lecture-5-answers" data-pages="6" data-title="نموذج إجابة ورقي 5"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 5</span><span class="doc-meta">6 صفحة · <bdi>1.2 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-5-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 5"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
+<article class="card" id="c-8" data-key="حصة 6" data-search="حصة 6  ملزمة محاضرة 6 نموذج إجابة ورقي 6"><div class="card-head"><img class="cover" src="assets/covers/poster-30.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصة 6</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/CPtxNYeQXXTl/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=CPtxNYeQXXTl"><button type="button" class="launch" aria-label="شغّل حصة 6"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">حصة 6</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div><ul class="docs"><li class="doc is-pending"><span class="doc-link"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 6</span><span class="doc-meta">مش موجود في القناة</span></span><span class="doc-soon">ناقص</span></span></li><li class="doc"><a class="doc-link" href="files/lecture-6-answers.pdf" target="_blank" rel="noopener" data-doc="lecture-6-answers" data-pages="6" data-title="نموذج إجابة ورقي 6"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 6</span><span class="doc-meta">6 صفحة · <bdi>752 KB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-6-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 6"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
+<article class="card" id="c-9" data-key="حصه 7" data-search="حصه 7  ملزمة محاضرة 7 نموذج إجابة ورقي 7"><div class="card-head"><img class="cover" src="assets/covers/poster-35.webp" alt="" width="112" height="63" loading="lazy" decoding="async"><div class="card-titles"><h3 class="card-title">حصه 7</h3><p class="card-sub">2 ملف · فيديو</p></div></div><div class="player" data-src="https://techtools.cz/paste-api/pastes/8BD82JAPa8Gz/raw?i=0" data-viewer="https://techtools.cz/tools/paste-share/view.html?p=8BD82JAPa8Gz"><button type="button" class="launch" aria-label="شغّل حصه 7"><span class="launch-art"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="launch-text"><span class="launch-title">حصه 7</span><span class="launch-meta">دوس تشغّل الفيديو</span></span></button></div><ul class="docs"><li class="doc"><a class="doc-link" href="files/lecture-7-handout.pdf" target="_blank" rel="noopener" data-doc="lecture-7-handout" data-pages="20" data-title="ملزمة محاضرة 7"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">ملزمة محاضرة 7</span><span class="doc-meta">20 صفحة · <bdi>2.3 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-7-handout.pdf" download aria-label="حمّل ملزمة محاضرة 7"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="doc"><a class="doc-link" href="files/lecture-7-answers.pdf" target="_blank" rel="noopener" data-doc="lecture-7-answers" data-pages="7" data-title="نموذج إجابة ورقي 7"><span class="doc-badge">PDF</span><span class="doc-text"><span class="doc-title">نموذج إجابة ورقي 7</span><span class="doc-meta">7 صفحة · <bdi>1.2 MB</bdi></span></span><span class="doc-open">افتح</span></a><a class="doc-dl" href="files/lecture-7-answers.pdf" download aria-label="حمّل نموذج إجابة ورقي 7"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dl-icon"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></article>
 </div>
 </section>
 <section class="section" id="s-homework" data-section="homework">
@@ -579,320 +94,1552 @@ body.is-zoomed { overflow: hidden; }
 
 <footer class="closing">المحاضرات والفيديوهات منقولة من قناة الكورس بترتيبها، وملزمة محاضرة 6 مش موجودة فيها.</footer>
 <script>(function () {
-    'use strict';
-
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
-    var sections = Array.prototype.slice.call(document.querySelectorAll('.section'));
-    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
-    var input = document.getElementById('q');
-    var count = document.getElementById('count');
-    var total = cards.length;
-    var activeSection = 'all';
-    var restText = count ? count.textContent : '';
-
-    function normalize(value) {
-        return (value || '')
-            .replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g, '')
-            .replace(/[أإآٱ]/g, 'ا')
-            .replace(/ى/g, 'ي')
-            .replace(/ؤ/g, 'و')
-            .replace(/ئ/g, 'ي')
-            .replace(/ة/g, 'ه')
-            .replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); })
-            .toLowerCase()
-            .trim();
-    }
-
-    function apply() {
-        var tokens = normalize(input.value).split(/\s+/).filter(Boolean);
-        var shown = 0;
-
-        cards.forEach(function (card) {
-            var text = normalize(card.getAttribute('data-search'));
-            var matches = tokens.every(function (token) { return text.indexOf(token) !== -1; });
-            var section = card.closest('.section');
-            var inSection = activeSection === 'all' || (section && section.getAttribute('data-section') === activeSection);
-            var visible = matches && inSection;
-            card.hidden = !visible;
-            if (visible) shown += 1;
-        });
-
-        sections.forEach(function (section) {
-            var any = Array.prototype.some.call(section.querySelectorAll('.card'), function (card) { return !card.hidden; });
-            section.hidden = !any;
-        });
-
-        if (tokens.length || activeSection !== 'all') {
-            count.textContent = 'بيبان ' + shown + ' عنصر من ' + total;
-        } else {
-            count.textContent = restText;
-        }
-    }
-
-    chips.forEach(function (chip) {
-        chip.addEventListener('click', function () {
-            activeSection = chip.getAttribute('data-section');
-            chips.forEach(function (other) {
-                var on = other === chip;
-                other.classList.toggle('is-on', on);
-                other.setAttribute('aria-pressed', on ? 'true' : 'false');
-            });
-            apply();
-            // Jump straight to the section he picked instead of leaving him to scroll.
-            var target = chip.getAttribute('data-section');
-            if (target && target !== 'all') {
-                var section = document.getElementById('s-' + target);
-                if (section && !section.hidden) {
-                    var box = section.getBoundingClientRect();
-                    var offset = window.scrollY + box.top - 118;
-                    window.scrollTo({ top: offset < 0 ? 0 : offset, behavior: 'smooth' });
-                }
-            } else if (target === 'all') {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        });
-    });
-
-    if (input) {
-        input.addEventListener('input', apply);
-        input.addEventListener('search', apply);
-    }
-
-    // "/" or Ctrl/Cmd+K jumps to search from anywhere on the page.
-    document.addEventListener('keydown', function (event) {
-        if (!input) return;
-        var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
-        if ((event.key === '/' && !typing) || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k')) {
-            event.preventDefault();
-            input.focus();
-            input.select();
-        } else if (event.key === 'Escape' && document.activeElement === input) {
-            input.value = '';
-            apply();
-            input.blur();
-        }
-    });
-
-    // A player is created only when the viewer taps play, so no video loads with the page.
-    document.addEventListener('click', function (event) {
-        var button = event.target.closest ? event.target.closest('.player .launch') : null;
-        if (!button) return;
-        var holder = button.closest('.player');
-        if (!holder) return;
-        var src = holder.getAttribute('data-src');
-        if (!src) return;
-        event.preventDefault();
-        var video = document.createElement('video');
-        video.className = 'player-video';
-        video.controls = true;
-        video.autoplay = true;
-        video.playsInline = true;
-        video.preload = 'metadata';
-        video.src = src;
-        // Never let the page stretch the video past its own pixel size: that is what
-        // makes a 300p lecture look soft on a wide screen.
-        video.addEventListener('loadedmetadata', function () {
-            if (video.videoWidth) video.style.maxWidth = video.videoWidth + 'px';
-        });
-        holder.innerHTML = '';
-        holder.appendChild(video);
-
-        var bar = document.createElement('div');
-        bar.className = 'player-bar';
-        var zoomBtn = document.createElement('button');
-        zoomBtn.type = 'button';
-        zoomBtn.className = 'zoom-open';
-        zoomBtn.textContent = 'تكبير';
-        zoomBtn.setAttribute('aria-label', 'كبّر الفيديو');
-        bar.appendChild(zoomBtn);
-        holder.appendChild(bar);
-
-        video.addEventListener('dblclick', function () { openZoom(video, holder); });
-    });
-
-    // Enlarge one video over the page, with its own zoom controls and fullscreen.
-    var zoom = null, zoomVideo = null, zoomHome = null, zoomLevel = 1, lastFocus = null;
-
-    function buildZoom() {
-        zoom = document.createElement('div');
-        zoom.className = 'zoom';
-        zoom.setAttribute('role', 'dialog');
-        zoom.setAttribute('aria-modal', 'true');
-        zoom.setAttribute('aria-label', 'الفيديو مكبّر');
-        zoom.hidden = true;
-        zoom.innerHTML = '<div class="zoom-bar">' +
-            '<button type="button" data-act="in" aria-label="كبّر أكثر">+</button>' +
-            '<span class="zoom-level" aria-live="polite">1.0×</span>' +
-            '<button type="button" data-act="out" aria-label="صغّر">−</button>' +
-            '<button type="button" data-act="reset">الحجم الأصلي</button>' +
-            '<button type="button" data-act="fs">ملء الشاشة</button>' +
-            '<button type="button" data-act="close" class="zoom-close">إغلاق</button>' +
-            '</div><div class="zoom-stage"></div>';
-        document.body.appendChild(zoom);
-
-        var stage = zoom.querySelector('.zoom-stage');
-        stage.addEventListener('touchstart', onTouchStart, { passive: false });
-        stage.addEventListener('touchmove', onTouchMove, { passive: false });
-        stage.addEventListener('touchend', onTouchEnd);
-        stage.addEventListener('touchcancel', onTouchEnd);
-
-        zoom.addEventListener('click', function (event) {
-            var act = event.target.closest ? event.target.closest('[data-act]') : null;
-            if (!act) return;
-            var kind = act.getAttribute('data-act');
-            if (kind === 'in') setZoom(zoomLevel + 0.5);
-            else if (kind === 'out') setZoom(zoomLevel - 0.5);
-            else if (kind === 'reset') setZoom(1);
-            else if (kind === 'close') closeZoom();
-            else if (kind === 'fs') goFullscreen();
-        });
-        document.addEventListener('keydown', function (event) {
-            if (zoom.hidden) return;
-            if (event.key === 'Escape') closeZoom();
-        });
-    }
-
-    function setZoom(level, smooth) {
-        var step = smooth ? 20 : 2;
-        zoomLevel = Math.min(4, Math.max(1, Math.round(level * step) / step));
-        if (zoomVideo) zoomVideo.style.width = (zoomLevel * 100) + '%';
-        var label = zoom.querySelector('.zoom-level');
-        if (label) label.textContent = zoomLevel.toFixed(1) + '×';
-    }
-
-    var pinch = { active: false, dist: 0, level: 1, cx: 0, cy: 0, ratio: 0, drag: null };
-
-    function touchDistance(touches) {
-        var dx = touches[0].clientX - touches[1].clientX;
-        var dy = touches[0].clientY - touches[1].clientY;
-        return Math.sqrt(dx * dx + dy * dy) || 1;
-    }
-
-    function touchCentre(touches) {
-        return {
-            x: (touches[0].clientX + touches[1].clientX) / 2,
-            y: (touches[0].clientY + touches[1].clientY) / 2
-        };
-    }
-
-    function onTouchStart(event) {
-        var stage = event.currentTarget;
-        if (event.touches.length === 2) {
-            var box = stage.getBoundingClientRect();
-            var centre = touchCentre(event.touches);
-            pinch.active = true;
-            pinch.dist = touchDistance(event.touches);
-            pinch.level = zoomLevel;
-            pinch.cx = centre.x - box.left;
-            pinch.cy = centre.y - box.top;
-            pinch.ratio = stage.scrollWidth ? (stage.scrollLeft + pinch.cx) / stage.scrollWidth : 0;
-            pinch.drag = null;
-            event.preventDefault();
-        } else if (event.touches.length === 1) {
-            pinch.active = false;
-            pinch.drag = {
-                x: event.touches[0].clientX, y: event.touches[0].clientY,
-                left: stage.scrollLeft, top: stage.scrollTop
-            };
-        }
-    }
-
-    function onTouchMove(event) {
-        var stage = event.currentTarget;
-        if (event.touches.length === 2 && pinch.active) {
-            event.preventDefault();
-            setZoom(pinch.level * (touchDistance(event.touches) / pinch.dist), true);
-            var ratio = pinch.ratio, cx = pinch.cx;
-            requestAnimationFrame(function () {
-                if (!zoom || zoom.hidden) return;
-                stage.scrollLeft = ratio * stage.scrollWidth - cx;
-            });
-        } else if (event.touches.length === 1 && pinch.drag) {
-            event.preventDefault();
-            stage.scrollLeft = pinch.drag.left - (event.touches[0].clientX - pinch.drag.x);
-            stage.scrollTop = pinch.drag.top - (event.touches[0].clientY - pinch.drag.y);
-        }
-    }
-
-    function onTouchEnd(event) {
-        var stage = event.currentTarget;
-        if (event.touches.length < 2) pinch.active = false;
-        if (!event.touches.length) {
-            pinch.drag = null;
-        } else if (event.touches.length === 1) {
-            pinch.drag = {
-                x: event.touches[0].clientX, y: event.touches[0].clientY,
-                left: stage.scrollLeft, top: stage.scrollTop
-            };
-        }
-    }
-
-    function goFullscreen() {
-        var target = zoom;
-        if (!target) return;
-        if (target.requestFullscreen) {
-            target.requestFullscreen().catch(function () {});
-        } else if (zoomVideo && zoomVideo.webkitEnterFullscreen) {
-            zoomVideo.webkitEnterFullscreen();
-        } else if (target.webkitRequestFullscreen) {
-            target.webkitRequestFullscreen();
-        }
-    }
-
-    function openZoom(video, holder) {
-        if (!zoom) buildZoom();
-        zoomVideo = video;
-        zoomHome = holder;
-        lastFocus = document.activeElement;
-        var stage = zoom.querySelector('.zoom-stage');
-        var resumeAt = video.currentTime;
-        var wasPlaying = !video.paused && !video.ended;
-        stage.appendChild(video);
-        video.style.maxWidth = 'none';
-        video.style.width = '100%';
-        if (resumeAt > 0) {
-            try { video.currentTime = resumeAt; } catch (error) {}
-        }
-        if (wasPlaying) {
-            var attempt = video.play();
-            if (attempt && attempt.catch) attempt.catch(function () {});
-        }
-        setZoom(1);
-        zoom.hidden = false;
-        document.body.classList.add('is-zoomed');
-        var close = zoom.querySelector('.zoom-close');
-        if (close) close.focus();
-    }
-
-    function closeZoom() {
-        if (!zoom || zoom.hidden) return;
-        if (document.fullscreenElement && document.exitFullscreen) {
-            document.exitFullscreen().catch(function () {});
-        } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
-            document.webkitExitFullscreen();
-        }
-        if (zoomVideo && zoomHome) {
-            zoomVideo.style.width = '';
-            zoomVideo.style.maxWidth = zoomVideo.videoWidth ? zoomVideo.videoWidth + 'px' : '';
-            zoomHome.insertBefore(zoomVideo, zoomHome.firstChild);
-        }
-        zoom.hidden = true;
-        document.body.classList.remove('is-zoomed');
-        if (lastFocus && lastFocus.focus) lastFocus.focus();
-        zoomVideo = null;
-        zoomHome = null;
-    }
-
-    document.addEventListener('click', function (event) {
-        var button = event.target.closest ? event.target.closest('.player .zoom-open') : null;
-        if (!button) return;
-        var holder = button.closest('.player');
-        var video = holder ? holder.querySelector('video') : null;
-        if (!video) return;
-        event.preventDefault();
-        openZoom(video, holder);
-    });
+'use strict';
+var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+var sections = Array.prototype.slice.call(document.querySelectorAll('.section'));
+var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+var input = document.getElementById('q');
+var count = document.getElementById('count');
+var total = cards.length;
+var activeSection = 'all';
+var restText = count ? count.textContent : '';
+function normalize(value) {
+return (value || '')
+.replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g, '')
+.replace(/[أإآٱ]/g, 'ا')
+.replace(/ى/g, 'ي')
+.replace(/ؤ/g, 'و')
+.replace(/ئ/g, 'ي')
+.replace(/ة/g, 'ه')
+.replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); })
+.toLowerCase()
+.trim();
+}
+function apply() {
+var tokens = normalize(input.value).split(/\s+/).filter(Boolean);
+var shown = 0;
+cards.forEach(function (card) {
+var text = normalize(card.getAttribute('data-search'));
+var matches = tokens.every(function (token) { return text.indexOf(token) !== -1; });
+var section = card.closest('.section');
+var inSection = activeSection === 'all' || (section && section.getAttribute('data-section') === activeSection);
+var visible = matches && inSection;
+card.hidden = !visible;
+if (visible) shown += 1;
+});
+sections.forEach(function (section) {
+var any = Array.prototype.some.call(section.querySelectorAll('.card'), function (card) { return !card.hidden; });
+section.hidden = !any;
+});
+if (tokens.length || activeSection !== 'all') {
+count.textContent = 'بيبان ' + shown + ' عنصر من ' + total;
+} else {
+count.textContent = restText;
+}
+}
+chips.forEach(function (chip) {
+chip.addEventListener('click', function () {
+activeSection = chip.getAttribute('data-section');
+chips.forEach(function (other) {
+var on = other === chip;
+other.classList.toggle('is-on', on);
+other.setAttribute('aria-pressed', on ? 'true' : 'false');
+});
+apply();
+var target = chip.getAttribute('data-section');
+if (target && target !== 'all') {
+var section = document.getElementById('s-' + target);
+if (section && !section.hidden) {
+var box = section.getBoundingClientRect();
+var offset = window.scrollY + box.top - 118;
+window.scrollTo({ top: offset < 0 ? 0 : offset, behavior: 'smooth' });
+}
+} else if (target === 'all') {
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+});
+});
+if (input) {
+input.addEventListener('input', apply);
+input.addEventListener('search', apply);
+}
+document.addEventListener('keydown', function (event) {
+if (!input) return;
+var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+if ((event.key === '/' && !typing) || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k')) {
+event.preventDefault();
+input.focus();
+input.select();
+} else if (event.key === 'Escape' && document.activeElement === input) {
+input.value = '';
+apply();
+input.blur();
+}
+});
+document.addEventListener('click', function (event) {
+var button = event.target.closest ? event.target.closest('.player .launch') : null;
+if (!button) return;
+var holder = button.closest('.player');
+if (!holder) return;
+var src = holder.getAttribute('data-src');
+if (!src) return;
+event.preventDefault();
+var video = document.createElement('video');
+video.className = 'player-video';
+video.controls = true;
+video.autoplay = true;
+video.playsInline = true;
+video.preload = 'metadata';
+video.src = src;
+video.addEventListener('loadedmetadata', function () {
+if (video.videoWidth) video.style.maxWidth = video.videoWidth + 'px';
+});
+holder.innerHTML = '';
+holder.appendChild(video);
+var bar = document.createElement('div');
+bar.className = 'player-bar';
+var zoomBtn = document.createElement('button');
+zoomBtn.type = 'button';
+zoomBtn.className = 'zoom-open';
+zoomBtn.textContent = 'تكبير';
+zoomBtn.setAttribute('aria-label', 'كبّر الفيديو');
+bar.appendChild(zoomBtn);
+holder.appendChild(bar);
+video.addEventListener('dblclick', function () { openZoom(video, holder); });
+holder.dispatchEvent(new CustomEvent('player:ready', {
+bubbles: true,
+detail: { video: video, card: holder.closest('.card') }
+}));
+});
+var zoom = null, zoomVideo = null, zoomHome = null, zoomLevel = 1, lastFocus = null;
+function buildZoom() {
+zoom = document.createElement('div');
+zoom.className = 'zoom';
+zoom.setAttribute('role', 'dialog');
+zoom.setAttribute('aria-modal', 'true');
+zoom.setAttribute('aria-label', 'الفيديو مكبّر');
+zoom.hidden = true;
+zoom.innerHTML = '<div class="zoom-bar">' +
+'<button type="button" data-act="in" aria-label="كبّر أكثر">+</button>' +
+'<span class="zoom-level" aria-live="polite">1.0×</span>' +
+'<button type="button" data-act="out" aria-label="صغّر">−</button>' +
+'<button type="button" data-act="reset">الحجم الأصلي</button>' +
+'<button type="button" data-act="fs">ملء الشاشة</button>' +
+'<button type="button" data-act="close" class="zoom-close">إغلاق</button>' +
+'</div><div class="zoom-stage"></div>';
+document.body.appendChild(zoom);
+var stage = zoom.querySelector('.zoom-stage');
+stage.addEventListener('touchstart', onTouchStart, { passive: false });
+stage.addEventListener('touchmove', onTouchMove, { passive: false });
+stage.addEventListener('touchend', onTouchEnd);
+stage.addEventListener('touchcancel', onTouchEnd);
+zoom.addEventListener('click', function (event) {
+var act = event.target.closest ? event.target.closest('[data-act]') : null;
+if (!act) return;
+var kind = act.getAttribute('data-act');
+if (kind === 'in') setZoom(zoomLevel + 0.5);
+else if (kind === 'out') setZoom(zoomLevel - 0.5);
+else if (kind === 'reset') setZoom(1);
+else if (kind === 'close') closeZoom();
+else if (kind === 'fs') goFullscreen();
+});
+document.addEventListener('keydown', function (event) {
+if (zoom.hidden) return;
+if (event.key === 'Escape') closeZoom();
+});
+}
+function setZoom(level, smooth) {
+var step = smooth ? 20 : 2;
+zoomLevel = Math.min(4, Math.max(1, Math.round(level * step) / step));
+if (zoomVideo) zoomVideo.style.width = (zoomLevel * 100) + '%';
+var label = zoom.querySelector('.zoom-level');
+if (label) label.textContent = zoomLevel.toFixed(1) + '×';
+}
+var pinch = { active: false, dist: 0, level: 1, cx: 0, cy: 0, ratio: 0, drag: null };
+function touchDistance(touches) {
+var dx = touches[0].clientX - touches[1].clientX;
+var dy = touches[0].clientY - touches[1].clientY;
+return Math.sqrt(dx * dx + dy * dy) || 1;
+}
+function touchCentre(touches) {
+return {
+x: (touches[0].clientX + touches[1].clientX) / 2,
+y: (touches[0].clientY + touches[1].clientY) / 2
+};
+}
+function onTouchStart(event) {
+var stage = event.currentTarget;
+if (event.touches.length === 2) {
+var box = stage.getBoundingClientRect();
+var centre = touchCentre(event.touches);
+pinch.active = true;
+pinch.dist = touchDistance(event.touches);
+pinch.level = zoomLevel;
+pinch.cx = centre.x - box.left;
+pinch.cy = centre.y - box.top;
+pinch.ratio = stage.scrollWidth ? (stage.scrollLeft + pinch.cx) / stage.scrollWidth : 0;
+pinch.drag = null;
+event.preventDefault();
+} else if (event.touches.length === 1) {
+pinch.active = false;
+pinch.drag = {
+x: event.touches[0].clientX, y: event.touches[0].clientY,
+left: stage.scrollLeft, top: stage.scrollTop
+};
+}
+}
+function onTouchMove(event) {
+var stage = event.currentTarget;
+if (event.touches.length === 2 && pinch.active) {
+event.preventDefault();
+setZoom(pinch.level * (touchDistance(event.touches) / pinch.dist), true);
+var ratio = pinch.ratio, cx = pinch.cx;
+requestAnimationFrame(function () {
+if (!zoom || zoom.hidden) return;
+stage.scrollLeft = ratio * stage.scrollWidth - cx;
+});
+} else if (event.touches.length === 1 && pinch.drag) {
+event.preventDefault();
+stage.scrollLeft = pinch.drag.left - (event.touches[0].clientX - pinch.drag.x);
+stage.scrollTop = pinch.drag.top - (event.touches[0].clientY - pinch.drag.y);
+}
+}
+function onTouchEnd(event) {
+var stage = event.currentTarget;
+if (event.touches.length < 2) pinch.active = false;
+if (!event.touches.length) {
+pinch.drag = null;
+} else if (event.touches.length === 1) {
+pinch.drag = {
+x: event.touches[0].clientX, y: event.touches[0].clientY,
+left: stage.scrollLeft, top: stage.scrollTop
+};
+}
+}
+function goFullscreen() {
+var target = zoom;
+if (!target) return;
+if (target.requestFullscreen) {
+target.requestFullscreen().catch(function () {});
+} else if (zoomVideo && zoomVideo.webkitEnterFullscreen) {
+zoomVideo.webkitEnterFullscreen();
+} else if (target.webkitRequestFullscreen) {
+target.webkitRequestFullscreen();
+}
+}
+function openZoom(video, holder) {
+if (!zoom) buildZoom();
+zoomVideo = video;
+zoomHome = holder;
+lastFocus = document.activeElement;
+var stage = zoom.querySelector('.zoom-stage');
+var resumeAt = video.currentTime;
+var wasPlaying = !video.paused && !video.ended;
+stage.appendChild(video);
+video.style.maxWidth = 'none';
+video.style.width = '100%';
+if (resumeAt > 0) {
+try { video.currentTime = resumeAt; } catch (error) {}
+}
+if (wasPlaying) {
+var attempt = video.play();
+if (attempt && attempt.catch) attempt.catch(function () {});
+}
+setZoom(1);
+zoom.hidden = false;
+document.body.classList.add('is-zoomed');
+var close = zoom.querySelector('.zoom-close');
+if (close) close.focus();
+}
+function closeZoom() {
+if (!zoom || zoom.hidden) return;
+if (document.fullscreenElement && document.exitFullscreen) {
+document.exitFullscreen().catch(function () {});
+} else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+document.webkitExitFullscreen();
+}
+if (zoomVideo && zoomHome) {
+zoomVideo.style.width = '';
+zoomVideo.style.maxWidth = zoomVideo.videoWidth ? zoomVideo.videoWidth + 'px' : '';
+zoomHome.insertBefore(zoomVideo, zoomHome.firstChild);
+}
+zoom.hidden = true;
+document.body.classList.remove('is-zoomed');
+if (lastFocus && lastFocus.focus) lastFocus.focus();
+zoomVideo = null;
+zoomHome = null;
+}
+document.addEventListener('click', function (event) {
+var button = event.target.closest ? event.target.closest('.player .zoom-open') : null;
+if (!button) return;
+var holder = button.closest('.player');
+var video = holder ? holder.querySelector('video') : null;
+if (!video) return;
+event.preventDefault();
+openZoom(video, holder);
+});
 })();
-</script>
+/* ==========================================================================
+Study features: resume, progress, speed, favourites, notes, dark mode.
+Plain JS, no libraries, nothing loaded from the network.
+========================================================================== */
+(function () {
+'use strict';
+var D = document;
+var KEY = 'drosi.v1';
+function readStore() {
+try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; }
+}
+var S = readStore();
+S.pos = S.pos || {};
+S.dur = S.dur || {};
+S.done = S.done || {};
+S.fav = S.fav || {};
+S.time = S.time || {};
+S.notes = S.notes || {};
+if (typeof S.speed !== 'number') S.speed = 1;
+if (!S.theme) S.theme = 'light';
+var saveTimer = 0;
+function save(now) {
+clearTimeout(saveTimer);
+var write = function () {
+try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+};
+if (now) write(); else saveTimer = setTimeout(write, 250);
+}
+function el(tag, cls, text) {
+var node = D.createElement(tag);
+if (cls) node.className = cls;
+if (text != null) node.textContent = text;
+return node;
+}
+function fmtTime(seconds) {
+seconds = Math.max(0, Math.round(seconds || 0));
+var h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60), s = seconds % 60;
+if (h) return h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+return m + ':' + String(s).padStart(2, '0');
+}
+function today() {
+var d = new Date();
+return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+var cards = Array.prototype.slice.call(D.querySelectorAll('.card'));
+cards.forEach(function (card) {
+card.__key = card.getAttribute('data-key') || '';
+var section = card.closest('.section');
+card.__section = section ? section.getAttribute('data-section') : '';
+card.__sectionTitle = section ? (section.querySelector('.section-title') || {}).textContent || '' : '';
+card.__hasVideo = !!card.querySelector('.player[data-src]');
+});
+function cardByKey(key) {
+for (var i = 0; i < cards.length; i++) if (cards[i].__key === key) return cards[i];
+return null;
+}
+function videosIn(sectionKey) {
+return cards.filter(function (c) {
+return c.__hasVideo && (!sectionKey || c.__section === sectionKey);
+});
+}
+function doneCount(list) {
+return list.filter(function (c) { return S.done[c.__key]; }).length;
+}
+/* ---------------------------------------------------------------- theme */
+function applyTheme() {
+D.documentElement.setAttribute('data-theme', S.theme);
+var meta = D.querySelector('meta[name="theme-color"]');
+if (meta) meta.setAttribute('content', S.theme === 'dark' ? '#14180f' : '#2f4526');
+if (themeBtn) {
+themeBtn.setAttribute('aria-pressed', S.theme === 'dark' ? 'true' : 'false');
+themeBtn.querySelector('.qi-label').textContent = S.theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي';
+}
+}
+/* ------------------------------------------------------------- toolbar */
+var tools = D.querySelector('.tools');
+var themeBtn = null;
+var favBtn = null;
+var onlyFav = false;
+function buildToolbar() {
+if (!tools) return;
+var row = el('div', 'quick-row');
+favBtn = el('button', 'quick-btn');
+favBtn.type = 'button';
+favBtn.setAttribute('aria-pressed', 'false');
+favBtn.innerHTML = '<span class="qi-star" aria-hidden="true">★</span><span class="qi-label">المفضلة</span>';
+favBtn.addEventListener('click', function () {
+onlyFav = !onlyFav;
+favBtn.setAttribute('aria-pressed', onlyFav ? 'true' : 'false');
+favBtn.classList.toggle('is-on', onlyFav);
+D.body.classList.toggle('only-fav', onlyFav);
+markQuietSections();
+updateResume();
+});
+row.appendChild(favBtn);
+themeBtn = el('button', 'quick-btn');
+themeBtn.type = 'button';
+themeBtn.innerHTML = '<span class="qi-moon" aria-hidden="true"></span><span class="qi-label">الوضع الليلي</span>';
+themeBtn.addEventListener('click', function () {
+S.theme = S.theme === 'dark' ? 'light' : 'dark';
+save(true);
+applyTheme();
+});
+row.appendChild(themeBtn);
+var after = tools.querySelector('.count');
+if (after && after.parentNode) after.parentNode.insertBefore(row, after.nextSibling);
+else tools.appendChild(row);
+applyTheme();
+}
+function markQuietSections() {
+Array.prototype.forEach.call(D.querySelectorAll('.section'), function (section) {
+var any = Array.prototype.some.call(section.querySelectorAll('.card'), function (card) {
+return card.classList.contains('is-fav');
+});
+section.classList.toggle('is-quiet', !any);
+});
+}
+/* -------------------------------------------------------------- resume */
+var resumeBox = D.getElementById('resume');
+function lastWatched() {
+var key = S.last;
+var card = key ? cardByKey(key) : null;
+if (!card || !card.__hasVideo) return null;
+var at = S.pos[key] || 0;
+var dur = S.dur[key] || 0;
+if (at < 15) return null;
+if (dur && at > dur - 12) return null; // finished it; nothing to resume
+return { card: card, at: at, dur: dur };
+}
+function updateResume() {
+if (!resumeBox) return;
+var last = lastWatched();
+if (!last || onlyFav) {
+resumeBox.hidden = true;
+resumeBox.innerHTML = '';
+return;
+}
+var pct = last.dur ? Math.min(100, Math.round((last.at / last.dur) * 100)) : 0;
+resumeBox.hidden = false;
+resumeBox.innerHTML =
+'<div class="resume-inner">' +
+'<div class="resume-text">' +
+'<p class="resume-eyebrow">كمّل من حيث ما وقفت</p>' +
+'<p class="resume-title"></p>' +
+'<p class="resume-meta"><span class="resume-at"></span>' +
+(last.dur ? ' من ' + fmtTime(last.dur) : '') + '</p>' +
+'</div>' +
+'<button type="button" class="resume-go">كمّل</button>' +
+'</div>' +
+'<div class="resume-track" aria-hidden="true"><i style="width:' + pct + '%"></i></div>';
+resumeBox.querySelector('.resume-title').textContent = last.card.__key;
+resumeBox.querySelector('.resume-at').textContent = fmtTime(last.at);
+resumeBox.querySelector('.resume-go').addEventListener('click', function () {
+openCard(last.card, last.at, true);
+});
+}
+/* ------------------------------------------------------------ progress */
+function updateProgress() {
+var vids = videosIn('');
+var pct = vids.length ? Math.round((doneCount(vids) / vids.length) * 100) : 0;
+var stat = D.getElementById('overall-progress');
+if (stat) {
+stat.hidden = pct === 0;
+var b = stat.querySelector('b');
+if (b) b.textContent = pct + '%';
+}
+Array.prototype.forEach.call(D.querySelectorAll('.section'), function (section) {
+var key = section.getAttribute('data-section');
+var list = videosIn(key);
+if (!list.length) return;
+var done = doneCount(list);
+var pill = section.querySelector('.sec-progress');
+if (!pill) {
+pill = el('span', 'sec-progress');
+var head = section.querySelector('.section-head');
+var holder = head ? head.querySelector('.section-tools') : null;
+if (!holder && head) {
+holder = el('div', 'section-tools');
+head.appendChild(holder);
+}
+if (holder) holder.appendChild(pill);
+}
+pill.textContent = done + '/' + list.length;
+pill.classList.toggle('is-full', done === list.length);
+});
+cards.forEach(function (card) {
+card.classList.toggle('is-done', !!S.done[card.__key]);
+card.classList.toggle('is-fav', !!S.fav[card.__key]);
+var btn = card.querySelector('.done-toggle');
+if (btn) {
+btn.setAttribute('aria-pressed', S.done[card.__key] ? 'true' : 'false');
+btn.classList.toggle('is-on', !!S.done[card.__key]);
+}
+var star = card.querySelector('.fav-toggle');
+if (star) {
+star.setAttribute('aria-pressed', S.fav[card.__key] ? 'true' : 'false');
+star.classList.toggle('is-on', !!S.fav[card.__key]);
+}
+});
+markQuietSections();
+}
+/* ------------------------------------------------------------- study time */
+var timeStat = D.getElementById('study-time');
+function addStudy(seconds) {
+if (seconds <= 0 || seconds > 60) return;
+var day = today();
+S.time[day] = (S.time[day] || 0) + seconds;
+save();
+updateTimeStat();
+}
+function updateTimeStat() {
+if (!timeStat) return;
+var minutes = Math.round((S.time[today()] || 0) / 60);
+timeStat.hidden = minutes < 1;
+var b = timeStat.querySelector('b');
+if (b) b.textContent = minutes;
+}
+/* ----------------------------------------------------------- celebration */
+var toastTimer = 0;
+function celebrate(message) {
+var toast = D.getElementById('toast');
+if (!toast) {
+toast = el('div', 'toast');
+toast.id = 'toast';
+toast.setAttribute('role', 'status');
+D.body.appendChild(toast);
+}
+toast.textContent = message;
+toast.classList.add('is-on');
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 4200);
+}
+/* --------------------------------------------------------------- player */
+function markDone(card, value) {
+if (value) S.done[card.__key] = 1; else delete S.done[card.__key];
+save(true);
+updateProgress();
+if (value) {
+var section = card.__section;
+var list = videosIn(section);
+if (list.length && doneCount(list) === list.length) {
+var name = card.__sectionTitle || 'القسم';
+celebrate('خلصت قسم ' + name + ' بالكامل');
+}
+}
+}
+function setSpeed(video, speed) {
+S.speed = speed;
+save();
+try { video.playbackRate = speed; } catch (e) {}
+var btn = video.__speedBtn;
+if (btn) btn.textContent = (speed === 1 ? '1' : String(speed)) + '×';
+}
+function nextCard(card, dir) {
+var list = videosIn(card.__section);
+var i = list.indexOf(card);
+var target = list[i + dir];
+if (!target) return null;
+return target;
+}
+function openCard(card, at, play) {
+var holder = card.querySelector('.player');
+if (!holder) return;
+var launch = holder.querySelector('.launch');
+if (launch) launch.click();
+var video = holder.querySelector('video');
+if (!video) return;
+card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+var start = function () {
+if (at != null) {
+try { video.currentTime = at; } catch (e) {}
+}
+if (play) {
+var attempt = video.play();
+if (attempt && attempt.catch) attempt.catch(function () {});
+}
+};
+if (video.readyState >= 1) start();
+else video.addEventListener('loadedmetadata', start, { once: true });
+}
+D.addEventListener('player:ready', function (event) {
+var video = event.detail.video;
+var card = event.detail.card;
+if (!video || !card) return;
+var holder = video.closest('.player');
+var bar = holder ? holder.querySelector('.player-bar') : null;
+if (!bar) return;
+var key = card.__key;
+var group = el('div', 'pgroup');
+var sub = el('div', 'player-bar is-sub');
+var subGroup = el('div', 'pgroup-sub');
+sub.appendChild(subGroup);
+var barWrap = bar.parentNode;
+if (barWrap) barWrap.appendChild(sub);
+var back = el('button', 'pbtn', '−10');
+back.type = 'button';
+back.setAttribute('aria-label', 'ارجع 10 ثواني');
+back.addEventListener('click', function () { video.currentTime = Math.max(0, video.currentTime - 10); });
+group.appendChild(back);
+var speed = el('button', 'pbtn pbtn-speed', (S.speed === 1 ? '1' : String(S.speed)) + '×');
+speed.type = 'button';
+speed.setAttribute('aria-label', 'سرعة التشغيل');
+speed.title = 'سرعة التشغيل';
+var speeds = [1, 1.25, 1.5, 2];
+speed.addEventListener('click', function () {
+var i = speeds.indexOf(S.speed);
+setSpeed(video, speeds[(i + 1) % speeds.length]);
+});
+video.__speedBtn = speed;
+group.appendChild(speed);
+var fwd = el('button', 'pbtn', '+10');
+fwd.type = 'button';
+fwd.setAttribute('aria-label', 'قدّم 10 ثواني');
+fwd.addEventListener('click', function () {
+video.currentTime = Math.min(video.duration || 0, video.currentTime + 10);
+});
+group.appendChild(fwd);
+var prev = nextCard(card, -1);
+var next = nextCard(card, 1);
+if (prev) {
+var pb = el('button', 'pbtn', 'السابق');
+pb.type = 'button';
+pb.addEventListener('click', function () { openCard(prev, 0, true); });
+subGroup.appendChild(pb);
+}
+if (next) {
+var nb = el('button', 'pbtn', 'التالي');
+nb.type = 'button';
+nb.addEventListener('click', function () { openCard(next, 0, true); });
+subGroup.appendChild(nb);
+}
+var pip = el('button', 'pbtn pbtn-icon', 'PiP');
+pip.type = 'button';
+pip.setAttribute('aria-label', 'شغّل في نافذة صغيرة');
+pip.addEventListener('click', function () {
+if (D.pictureInPictureElement) {
+D.exitPictureInPicture().catch(function () {});
+} else if (video.requestPictureInPicture) {
+video.requestPictureInPicture().catch(function () {});
+}
+});
+if (D.pictureInPictureEnabled) subGroup.appendChild(pip);
+var doneBtn = el('button', 'pbtn done-toggle', 'خلصتها');
+doneBtn.type = 'button';
+doneBtn.addEventListener('click', function () {
+markDone(card, !S.done[key]);
+if (S.done[key]) celebrate('اتسجلت ' + key + ' كواحدة خلصتها');
+});
+subGroup.appendChild(doneBtn);
+bar.insertBefore(group, bar.firstChild);
+video.addEventListener('loadedmetadata', function () {
+try { video.playbackRate = S.speed; } catch (e) {}
+if (video.videoWidth) video.style.maxWidth = video.videoWidth + 'px';
+var at = S.pos[key] || 0;
+if (at > 15 && (!video.duration || at < video.duration - 12)) {
+try { video.currentTime = at; } catch (e) {}
+var hint = el('button', 'resume-hint');
+hint.type = 'button';
+hint.textContent = 'رجعتك لـ' + fmtTime(at) + ' · ابدأ من الأول';
+hint.addEventListener('click', function () {
+video.currentTime = 0;
+hint.remove();
+});
+var wrap = holder.querySelector('.player-bar.is-sub') || holder.querySelector('.player-bar');
+if (wrap) wrap.appendChild(hint);
+}
+}, { once: true });
+var lastTick = 0;
+video.addEventListener('timeupdate', function () {
+if (!video.duration) return;
+S.pos[key] = video.currentTime;
+S.dur[key] = video.duration;
+S.last = key;
+var now = Date.now();
+if (now - lastTick > 5000) {
+if (!video.paused) addStudy(5);
+lastTick = now;
+save();
+updateResume();
+}
+if (video.duration && video.currentTime / video.duration >= 0.95 && !S.done[key]) {
+markDone(card, true);
+}
+});
+video.addEventListener('play', function () {
+Array.prototype.forEach.call(D.querySelectorAll('video'), function (v) {
+if (v !== video && !v.paused) v.pause();
+});
+updateResume();
+});
+video.addEventListener('ended', function () {
+markDone(card, true);
+if (next) offerNext(card, next);
+});
+});
+function offerNext(card, next) {
+var holder = card.querySelector('.player');
+if (!holder || holder.querySelector('.next-offer')) return;
+var box = el('div', 'next-offer');
+box.innerHTML = '<span class="next-text">التالي: <b></b></span>' +
+'<button type="button" class="next-go">شغّلها الآن</button>' +
+'<button type="button" class="next-no">بلاش</button>';
+box.querySelector('b').textContent = next.__key;
+holder.appendChild(box);
+var left = 6;
+var label = box.querySelector('.next-go');
+var timer = setInterval(function () {
+left -= 1;
+label.textContent = 'شغّلها الآن (' + left + ')';
+if (left <= 0) {
+clearInterval(timer);
+openCard(next, 0, true);
+}
+}, 1000);
+box.querySelector('.next-go').addEventListener('click', function () {
+clearInterval(timer);
+box.remove();
+openCard(next, 0, true);
+});
+box.querySelector('.next-no').addEventListener('click', function () {
+clearInterval(timer);
+box.remove();
+});
+}
+/* --------------------------------------------------------- card buttons */
+cards.forEach(function (card) {
+var head = card.querySelector('.card-head');
+if (!head) return;
+var actions = el('div', 'card-actions');
+if (card.__hasVideo) {
+var star = el('button', 'icon-btn fav-toggle', '★ المفضلة');
+star.type = 'button';
+star.title = 'ضيفها للمفضلة';
+star.setAttribute('aria-label', 'ضيف ' + card.__key + ' للمفضلة');
+star.addEventListener('click', function (event) {
+event.stopPropagation();
+if (S.fav[card.__key]) delete S.fav[card.__key]; else S.fav[card.__key] = 1;
+save(true);
+updateProgress();
+});
+actions.appendChild(star);
+var check = el('button', 'icon-btn done-toggle', '✓ خلصتها');
+check.type = 'button';
+check.title = 'علّمها كواحدة خلصتها';
+check.setAttribute('aria-label', 'علّم ' + card.__key + ' كمكتملة');
+check.addEventListener('click', function (event) {
+event.stopPropagation();
+markDone(card, !S.done[card.__key]);
+});
+actions.appendChild(check);
+}
+if (actions.children.length) head.parentNode.insertBefore(actions, head.nextSibling);
+});
+/* ------------------------------------------------------------- init UI */
+buildToolbar();
+applyTheme();
+updateProgress();
+updateResume();
+updateTimeStat();
+D.addEventListener('visibilitychange', function () { if (D.hidden) save(true); });
+window.addEventListener('pagehide', function () { save(true); });
+})();
+/* ==========================================================================
+Second layer: notes, share, focus mode, stats, accents, قبل الامتحان.
+========================================================================== */
+(function () {
+'use strict';
+var D = document;
+var KEY = 'drosi.v1';
+function readStore() {
+try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; }
+}
+var S = readStore();
+S.pos = S.pos || {}; S.dur = S.dur || {}; S.done = S.done || {};
+S.fav = S.fav || {}; S.time = S.time || {}; S.notes = S.notes || {};
+if (!S.accent) S.accent = 'green';
+var saveTimer = 0;
+function save(now) {
+clearTimeout(saveTimer);
+var write = function () { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+if (now) write(); else saveTimer = setTimeout(write, 250);
+}
+function el(tag, cls, text) {
+var node = D.createElement(tag);
+if (cls) node.className = cls;
+if (text != null) node.textContent = text;
+return node;
+}
+function toast(message) {
+var box = D.getElementById('toast');
+if (!box) { box = el('div', 'toast'); box.id = 'toast'; D.body.appendChild(box); }
+box.textContent = message;
+box.classList.add('is-on');
+clearTimeout(toast.__t);
+toast.__t = setTimeout(function () { box.classList.remove('is-on'); }, 3200);
+}
+var cards = Array.prototype.slice.call(D.querySelectorAll('.card'));
+var quickRow = D.querySelector('.quick-row');
+/* ---------------------------------------------------------------- modal */
+var modal = null;
+function closeModal() {
+if (!modal) return;
+modal.remove();
+modal = null;
+D.body.classList.remove('is-modal');
+}
+function openModal(title, buildBody) {
+closeModal();
+modal = el('div', 'modal');
+modal.setAttribute('role', 'dialog');
+modal.setAttribute('aria-modal', 'true');
+var sheet = el('div', 'modal-sheet');
+var head = el('div', 'modal-head');
+var h = el('h2', 'modal-title', title);
+var close = el('button', 'modal-close', 'إغلاق');
+close.type = 'button';
+close.addEventListener('click', closeModal);
+head.appendChild(h);
+head.appendChild(close);
+var body = el('div', 'modal-body');
+buildBody(body);
+sheet.appendChild(head);
+sheet.appendChild(body);
+modal.appendChild(sheet);
+D.body.appendChild(modal);
+D.body.classList.add('is-modal');
+close.focus();
+modal.addEventListener('click', function (event) {
+if (event.target === modal) closeModal();
+});
+D.addEventListener('keydown', function esc(event) {
+if (event.key === 'Escape') { closeModal(); D.removeEventListener('keydown', esc); }
+});
+}
+/* ---------------------------------------------------------------- notes */
+cards.forEach(function (card) {
+var key = card.getAttribute('data-key');
+var actions = card.querySelector('.card-actions');
+if (!actions) return;
+var noteBtn = el('button', 'icon-btn note-toggle', '✎ ملاحظاتي');
+noteBtn.type = 'button';
+noteBtn.title = 'ملاحظاتي على المحاضرة';
+noteBtn.setAttribute('aria-label', 'ملاحظاتي على ' + key);
+if (S.notes[key]) noteBtn.classList.add('has-note');
+var box = el('div', 'note-box');
+box.hidden = true;
+var area = el('textarea', 'note-area');
+area.placeholder = 'اكتب ملاحظاتك هنا… بتتحفظ على جهازك بس.';
+area.value = S.notes[key] || '';
+area.rows = 3;
+area.addEventListener('input', function () {
+if (area.value.trim()) S.notes[key] = area.value; else delete S.notes[key];
+noteBtn.classList.toggle('has-note', !!area.value.trim());
+save();
+});
+box.appendChild(area);
+card.appendChild(box);
+noteBtn.addEventListener('click', function () {
+box.hidden = !box.hidden;
+noteBtn.classList.toggle('is-on', !box.hidden);
+if (!box.hidden) area.focus();
+});
+actions.appendChild(noteBtn);
+});
+/* ---------------------------------------------------------------- share */
+function shareUrl(anchor) {
+var base = location.origin + location.pathname;
+return anchor ? base + '#' + anchor : base;
+}
+function doShare(title, anchor) {
+var url = shareUrl(anchor);
+if (navigator.share) {
+navigator.share({ title: title, url: url }).catch(function () {});
+return;
+}
+var done = function () { toast('اتنقل اللينك'); };
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(url).then(done, function () { window.prompt('اللينك', url); });
+} else {
+window.prompt('اللينك', url);
+}
+}
+Array.prototype.forEach.call(D.querySelectorAll('.section'), function (section) {
+var head = section.querySelector('.section-head');
+if (!head) return;
+var tools = head.querySelector('.section-tools');
+if (!tools) { tools = el('div', 'section-tools'); head.appendChild(tools); }
+var title = (head.querySelector('.section-title') || {}).textContent || 'القسم';
+var btn = el('button', 'share-btn');
+btn.type = 'button';
+btn.innerHTML = '<span aria-hidden="true">↗</span> شارك';
+btn.addEventListener('click', function () {
+doShare(title + ' · مكتبة الكورس', section.id);
+});
+tools.appendChild(btn);
+});
+/* ----------------------------------------------------------- focus mode */
+var focusCard = null;
+function enterFocus(card) {
+focusCard = card;
+var section = card.closest('.section');
+if (section) section.classList.add('is-focus-section');
+card.classList.add('is-focus-card');
+D.body.classList.add('is-focus');
+var exit = el('button', 'focus-exit', 'خروج من وضع التركيز');
+exit.type = 'button';
+exit.addEventListener('click', exitFocus);
+D.body.appendChild(exit);
+window.scrollTo({ top: 0 });
+}
+function exitFocus() {
+D.body.classList.remove('is-focus');
+Array.prototype.forEach.call(D.querySelectorAll('.is-focus-section'), function (s) { s.classList.remove('is-focus-section'); });
+Array.prototype.forEach.call(D.querySelectorAll('.is-focus-card'), function (c) { c.classList.remove('is-focus-card'); });
+var exit = D.querySelector('.focus-exit');
+if (exit) exit.remove();
+focusCard = null;
+}
+D.addEventListener('player:ready', function (event) {
+var video = event.detail.video;
+var card = event.detail.card;
+if (!video || !card) return;
+var holder = video.closest('.player');
+var bar = holder && holder.querySelector('.player-bar');
+if (!bar) return;
+var group = bar.querySelector('.pgroup');
+if (!group) return;
+var focusBtn = el('button', 'pbtn', 'تركيز');
+focusBtn.type = 'button';
+focusBtn.addEventListener('click', function () {
+if (D.body.classList.contains('is-focus')) exitFocus(); else enterFocus(card);
+});
+group.appendChild(focusBtn);
+});
+/* ---------------------------------------------------------------- stats */
+function dayKey(offset) {
+var d = new Date();
+d.setDate(d.getDate() - (offset || 0));
+return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function minutesOn(offset) {
+return Math.round((S.time[dayKey(offset)] || 0) / 60);
+}
+function weekMinutes() {
+var total = 0;
+for (var i = 0; i < 7; i++) total += minutesOn(i);
+return total;
+}
+function streak() {
+var count = 0;
+for (var i = 0; i < 400; i++) {
+if ((S.time[dayKey(i)] || 0) > 60) count += 1;
+else if (i > 0) break;
+else if (i === 0) continue;
+}
+return count;
+}
+function statsBody(body) {
+var vids = cards.filter(function (c) { return c.querySelector('.player[data-src]'); });
+var done = vids.filter(function (c) { return S.done[c.getAttribute('data-key')]; }).length;
+var rows = [
+['النهارده', minutesOn(0) + ' دقيقة'],
+['الأسبوع ده', weekMinutes() + ' دقيقة'],
+['أيام ورا بعض', streak() + ' يوم'],
+['خلصت', done + ' من ' + vids.length + ' فيديو'],
+['المفضلة', Object.keys(S.fav).length + ' محاضرة'],
+['ملاحظات', Object.keys(S.notes).length + ' محاضرة']
+];
+var grid = el('div', 'stat-grid');
+rows.forEach(function (row) {
+var cell = el('div', 'stat-cell');
+cell.appendChild(el('span', 'stat-cell-label', row[0]));
+cell.appendChild(el('b', 'stat-cell-value', row[1]));
+grid.appendChild(cell);
+});
+body.appendChild(grid);
+}
+/* -------------------------------------------------------- قبل الامتحان */
+function examBody(body) {
+var wrap = el('div', 'exam');
+var note = el('p', 'exam-note', 'كل الملازم ونماذج الإجابة وفيديوهات المراجعة في مكان واحد، دوسة واحدة لكل حاجة.');
+wrap.appendChild(note);
+var docs = Array.prototype.slice.call(D.querySelectorAll('.doc-link[href]'));
+var list = el('div', 'exam-list');
+docs.forEach(function (link) {
+var title = (link.querySelector('.doc-title') || {}).textContent || '';
+var row = el('a', 'exam-row');
+row.href = link.getAttribute('href');
+row.target = '_blank';
+row.rel = 'noopener';
+row.appendChild(el('span', 'exam-badge', 'PDF'));
+row.appendChild(el('span', 'exam-title', title));
+row.appendChild(el('span', 'exam-go', 'افتح'));
+list.appendChild(row);
+});
+wrap.appendChild(el('h3', 'exam-h3', 'الأوراق والملازم'));
+wrap.appendChild(list);
+var reviewCards = Array.prototype.slice.call(D.querySelectorAll('#s-review .card'));
+if (reviewCards.length) {
+wrap.appendChild(el('h3', 'exam-h3', 'فيديوهات المراجعة'));
+var rlist = el('div', 'exam-list');
+reviewCards.forEach(function (card) {
+var btn = el('button', 'exam-row');
+btn.type = 'button';
+btn.appendChild(el('span', 'exam-badge is-video', 'فيديو'));
+btn.appendChild(el('span', 'exam-title', card.getAttribute('data-key')));
+btn.appendChild(el('span', 'exam-go', 'شغّل'));
+btn.addEventListener('click', function () {
+closeModal();
+card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+var launch = card.querySelector('.launch');
+if (launch) launch.click();
+});
+rlist.appendChild(btn);
+});
+wrap.appendChild(rlist);
+}
+body.appendChild(wrap);
+}
+/* -------------------------------------------------------------- accents */
+var accents = ['green', 'blue', 'plum'];
+var accentNames = { green: 'اللون', blue: 'اللون', plum: 'اللون' };
+function applyAccent() {
+D.documentElement.setAttribute('data-accent', S.accent);
+var btn = D.querySelector('.accent-btn .qi-label');
+if (btn) btn.textContent = 'اللون: ' + ({ green: 'أخضر', blue: 'أزرق', plum: 'بنفسجي' })[S.accent];
+}
+/* ----------------------------------------------------------- achievement */
+function achievementBody(body) {
+var canvas = D.createElement('canvas');
+canvas.width = 1080;
+canvas.height = 1080;
+canvas.className = 'achievement-canvas';
+body.appendChild(canvas);
+var vids = cards.filter(function (c) { return c.querySelector('.player[data-src]'); });
+var done = vids.filter(function (c) { return S.done[c.getAttribute('data-key')]; }).length;
+var pct = vids.length ? Math.round((done / vids.length) * 100) : 0;
+var ctx = canvas.getContext('2d');
+var grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+grad.addColorStop(0, '#22371f');
+grad.addColorStop(1, '#3d5a2d');
+ctx.fillStyle = grad;
+ctx.fillRect(0, 0, 1080, 1080);
+ctx.fillStyle = 'rgba(211, 232, 122, 0.14)';
+ctx.beginPath();
+ctx.arc(900, 200, 320, 0, Math.PI * 2);
+ctx.fill();
+ctx.direction = 'rtl';
+ctx.textAlign = 'center';
+ctx.fillStyle = '#d3e87a';
+ctx.font = 'bold 44px sans-serif';
+ctx.fillText('مكتبة الكورس', 540, 250);
+ctx.fillStyle = '#ffffff';
+ctx.font = 'bold 190px sans-serif';
+ctx.fillText(pct + '%', 540, 520);
+ctx.font = 'bold 52px sans-serif';
+ctx.fillStyle = 'rgba(255,255,255,0.9)';
+ctx.fillText('خلصت ' + done + ' من ' + vids.length + ' محاضرة', 540, 620);
+ctx.font = '40px sans-serif';
+ctx.fillStyle = 'rgba(255,255,255,0.7)';
+ctx.fillText(weekMinutes() + ' دقيقة مذاكرة الأسبوع ده', 540, 700);
+ctx.fillStyle = 'rgba(211,232,122,0.9)';
+ctx.font = 'bold 34px sans-serif';
+ctx.fillText('كمّل، إنت قربت', 540, 900);
+var row = el('div', 'ach-actions');
+var dl = el('button', 'next-go', 'نزّل الصورة');
+dl.type = 'button';
+dl.addEventListener('click', function () {
+var link = D.createElement('a');
+link.download = 'achievement.png';
+link.href = canvas.toDataURL('image/png');
+link.click();
+});
+row.appendChild(dl);
+if (navigator.canShare) {
+var share = el('button', 'next-no', 'شارك');
+share.type = 'button';
+share.addEventListener('click', function () {
+canvas.toBlob(function (blob) {
+if (!blob) return;
+var file = new File([blob], 'achievement.png', { type: 'image/png' });
+if (navigator.canShare({ files: [file] })) {
+navigator.share({ files: [file], title: 'تقدمي في الكورس' }).catch(function () {});
+} else {
+toast('المشاركة مش متاحة هنا، نزّل الصورة');
+}
+}, 'image/png');
+});
+row.appendChild(share);
+}
+body.appendChild(row);
+}
+/* --------------------------------------------------------------- buttons */
+function buildButtons() {
+if (!quickRow) return;
+var statsBtn = el('button', 'quick-btn');
+statsBtn.type = 'button';
+statsBtn.innerHTML = '<span aria-hidden="true">◷</span><span class="qi-label">إحصائياتي</span>';
+statsBtn.addEventListener('click', function () { openModal('إحصائياتي', statsBody); });
+quickRow.appendChild(statsBtn);
+var examBtn = el('button', 'quick-btn');
+examBtn.type = 'button';
+examBtn.innerHTML = '<span aria-hidden="true">✎</span><span class="qi-label">قبل الامتحان</span>';
+examBtn.addEventListener('click', function () { openModal('قبل الامتحان', examBody); });
+quickRow.appendChild(examBtn);
+var achBtn = el('button', 'quick-btn');
+achBtn.type = 'button';
+achBtn.innerHTML = '<span aria-hidden="true">★</span><span class="qi-label">كارت إنجازي</span>';
+achBtn.addEventListener('click', function () { openModal('كارت الإنجاز', achievementBody); });
+quickRow.appendChild(achBtn);
+var accentBtn = el('button', 'quick-btn accent-btn');
+accentBtn.type = 'button';
+accentBtn.innerHTML = '<span class="qi-dot" aria-hidden="true"></span><span class="qi-label">اللون</span>';
+accentBtn.addEventListener('click', function () {
+var i = accents.indexOf(S.accent);
+S.accent = accents[(i + 1) % accents.length];
+save(true);
+applyAccent();
+});
+quickRow.appendChild(accentBtn);
+}
+buildButtons();
+applyAccent();
+})();
+/* ==========================================================================
+Reader: a lecture's PDF beside its video, with pinch/drag zoom on the page.
+Page images are only requested when the reader opens, so the index stays light.
+========================================================================== */
+(function () {
+'use strict';
+var D = document;
+var reader = null;
+var video = null;
+var videoHome = null;
+var wasPlaying = false;
+function el(tag, cls, text) {
+var node = D.createElement(tag);
+if (cls) node.className = cls;
+if (text != null) node.textContent = text;
+return node;
+}
+function pagesFor(stem) {
+return 'assets/pages/' + stem + '/p-';
+}
+function pad(n) {
+return (n < 10 ? '0' : '') + n;
+}
+/* ------------------------------------------------------------- building */
+function build() {
+reader = el('div', 'reader');
+reader.setAttribute('role', 'dialog');
+reader.setAttribute('aria-modal', 'true');
+reader.setAttribute('aria-label', 'المحاضرة والملزمة');
+reader.hidden = true;
+reader.innerHTML =
+'<div class="reader-head">' +
+'<div class="reader-titles"><p class="reader-eyebrow">المحاضرة والملزمة</p>' +
+'<h2 class="reader-title"></h2></div>' +
+'<div class="reader-actions">' +
+'<button type="button" class="rbtn" data-act="zin" aria-label="كبّر الصفحة">+</button>' +
+'<button type="button" class="rbtn" data-act="zout" aria-label="صغّر الصفحة">−</button>' +
+'<button type="button" class="rbtn" data-act="zreset">الحجم الأصلي</button>' +
+'<button type="button" class="rbtn reader-close" data-act="close">اقفل</button>' +
+'</div></div>' +
+'<div class="reader-docs"></div>' +
+'<div class="reader-split">' +
+'<div class="reader-video"></div>' +
+'<div class="reader-doc">' +
+'<div class="doc-stage"><img class="doc-page" alt=""></div>' +
+'<div class="doc-bar">' +
+'<button type="button" class="rbtn" data-act="prev">السابق</button>' +
+'<span class="doc-count" aria-live="polite">1 / 1</span>' +
+'<button type="button" class="rbtn" data-act="next">التالي</button>' +
+'</div></div></div>';
+D.body.appendChild(reader);
+reader.addEventListener('click', function (event) {
+var btn = event.target.closest ? event.target.closest('[data-act]') : null;
+if (!btn) return;
+var act = btn.getAttribute('data-act');
+if (act === 'close') close();
+else if (act === 'next') goPage(1);
+else if (act === 'prev') goPage(-1);
+else if (act === 'zin') zoomBy(0.5);
+else if (act === 'zout') zoomBy(-0.5);
+else if (act === 'zreset') setZoom(1);
+});
+var stage = reader.querySelector('.doc-stage');
+stage.addEventListener('touchstart', onStart, { passive: false });
+stage.addEventListener('touchmove', onMove, { passive: false });
+stage.addEventListener('touchend', onEnd);
+stage.addEventListener('touchcancel', onEnd);
+D.addEventListener('keydown', function (event) {
+if (!reader || reader.hidden) return;
+if (event.key === 'Escape') close();
+else if (event.key === 'ArrowLeft') goPage(1);
+else if (event.key === 'ArrowRight') goPage(-1);
+});
+}
+/* --------------------------------------------------------------- zooming */
+var z = 1;
+var stageEl = null;
+var pinch = { on: false, dist: 0, level: 1, cx: 0, cy: 0, ratio: 0, drag: null };
+function stageNode() {
+if (!stageEl) stageEl = reader.querySelector('.doc-stage');
+return stageEl;
+}
+function setZoom(level, smooth) {
+var step = smooth ? 20 : 2;
+z = Math.min(5, Math.max(1, Math.round(level * step) / step));
+var img = reader.querySelector('.doc-page');
+if (img) img.style.width = (z * 100) + '%';
+}
+function zoomBy(delta) { setZoom(z + delta); }
+function dist(touches) {
+var dx = touches[0].clientX - touches[1].clientX;
+var dy = touches[0].clientY - touches[1].clientY;
+return Math.sqrt(dx * dx + dy * dy) || 1;
+}
+function onStart(event) {
+var stage = event.currentTarget;
+if (event.touches.length === 2) {
+var box = stage.getBoundingClientRect();
+var cx = (event.touches[0].clientX + event.touches[1].clientX) / 2 - box.left;
+pinch.on = true;
+pinch.dist = dist(event.touches);
+pinch.level = z;
+pinch.cx = cx;
+pinch.ratio = stage.scrollWidth ? (stage.scrollLeft + cx) / stage.scrollWidth : 0;
+pinch.drag = null;
+event.preventDefault();
+} else if (event.touches.length === 1) {
+pinch.on = false;
+pinch.drag = {
+x: event.touches[0].clientX, y: event.touches[0].clientY,
+left: stage.scrollLeft, top: stage.scrollTop
+};
+}
+}
+function onMove(event) {
+var stage = event.currentTarget;
+if (event.touches.length === 2 && pinch.on) {
+event.preventDefault();
+setZoom(pinch.level * (dist(event.touches) / pinch.dist), true);
+var ratio = pinch.ratio, cx = pinch.cx;
+requestAnimationFrame(function () {
+if (!reader || reader.hidden) return;
+stage.scrollLeft = ratio * stage.scrollWidth - cx;
+});
+} else if (event.touches.length === 1 && pinch.drag) {
+event.preventDefault();
+stage.scrollLeft = pinch.drag.left - (event.touches[0].clientX - pinch.drag.x);
+stage.scrollTop = pinch.drag.top - (event.touches[0].clientY - pinch.drag.y);
+}
+}
+function onEnd(event) {
+var stage = event.currentTarget;
+if (event.touches.length < 2) pinch.on = false;
+if (!event.touches.length) pinch.drag = null;
+else if (event.touches.length === 1) {
+pinch.drag = {
+x: event.touches[0].clientX, y: event.touches[0].clientY,
+left: stage.scrollLeft, top: stage.scrollTop
+};
+}
+}
+/* ---------------------------------------------------------------- pages */
+var current = { stem: '', page: 1, total: 1 };
+function showPage() {
+var img = reader.querySelector('.doc-page');
+var count = reader.querySelector('.doc-count');
+img.src = pagesFor(current.stem) + pad(current.page) + '.webp';
+img.alt = 'صفحة ' + current.page;
+count.textContent = current.page + ' / ' + current.total;
+setZoom(1);
+var stage = stageNode();
+if (stage) { stage.scrollTop = 0; stage.scrollLeft = 0; }
+}
+function goPage(delta) {
+var next = current.page + delta;
+if (next < 1 || next > current.total) return;
+current.page = next;
+showPage();
+}
+function openDoc(stem, total, title, card) {
+if (!reader) build();
+current = { stem: stem, page: 1, total: total || 1 };
+reader.querySelector('.reader-title').textContent = title || stem;
+var switcher = reader.querySelector('.reader-docs');
+switcher.innerHTML = '';
+var links = card ? Array.prototype.slice.call(card.querySelectorAll('.doc-link[data-doc]')) : [];
+if (links.length > 1) {
+links.forEach(function (link) {
+var b = el('button', 'rchip', link.getAttribute('data-title'));
+b.type = 'button';
+if (link.getAttribute('data-doc') === stem) b.classList.add('is-on');
+b.addEventListener('click', function () {
+openDoc(link.getAttribute('data-doc'), Number(link.getAttribute('data-pages')), link.getAttribute('data-title'), card);
+});
+switcher.appendChild(b);
+});
+}
+var vbox = reader.querySelector('.reader-video');
+var existing = card ? card.querySelector('video') : null;
+vbox.innerHTML = '';
+if (existing) {
+video = existing;
+videoHome = existing.parentNode;
+wasPlaying = !existing.paused;
+vbox.appendChild(existing);
+existing.style.maxWidth = '100%';
+} else {
+video = null;
+vbox.appendChild(el('div', 'reader-no-video', 'شغّل الفيديو الأول لو عايز تسمعه جنب الملزمة'));
+}
+reader.hidden = false;
+D.body.classList.add('is-reading');
+showPage();
+var close = reader.querySelector('.reader-close');
+if (close) close.focus();
+}
+function close() {
+if (!reader || reader.hidden) return;
+if (video && videoHome) {
+video.style.maxWidth = video.videoWidth ? video.videoWidth + 'px' : '';
+videoHome.insertBefore(video, videoHome.firstChild);
+}
+reader.hidden = true;
+D.body.classList.remove('is-reading');
+video = null;
+videoHome = null;
+stageEl = null;
+z = 1;
+}
+/* ---------------------------------------------------------------- wiring */
+D.addEventListener('click', function (event) {
+var link = event.target.closest ? event.target.closest('.doc-link[data-doc]') : null;
+if (!link) return;
+event.preventDefault();
+var card = link.closest('.card');
+openDoc(link.getAttribute('data-doc'), Number(link.getAttribute('data-pages')),
+link.getAttribute('data-title'), card);
+});
+/* ------------------------------------------------------- offline shell */
+if ('serviceWorker' in navigator) {
+window.addEventListener('load', function () {
+navigator.serviceWorker.register('sw.js').catch(function () {});
+});
+}
+D.addEventListener('player:ready', function (event) {
+var vid = event.detail.video;
+var card = event.detail.card;
+if (!vid || !card) return;
+var first = card.querySelector('.doc-link[data-doc]');
+if (!first) return;
+var holder = vid.closest('.player');
+var bar = holder && holder.querySelector('.player-bar');
+var group = bar && bar.querySelector('.pgroup');
+if (!group) return;
+var btn = el('button', 'pbtn', 'الملزمة');
+btn.type = 'button';
+btn.title = 'افتح الملزمة جنب الفيديو';
+btn.addEventListener('click', function () {
+openDoc(first.getAttribute('data-doc'), Number(first.getAttribute('data-pages')),
+first.getAttribute('data-title'), card);
+});
+group.appendChild(btn);
+});
+})();
+/* ==========================================================================
+Third layer: study timer (pomodoro), play a whole section, week chart.
+========================================================================== */
+(function () {
+'use strict';
+var D = document;
+var KEY = 'drosi.v1';
+function readStore() {
+try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; }
+}
+var S = readStore();
+S.time = S.time || {};
+function save(now) {
+try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+}
+function el(tag, cls, text) {
+var node = D.createElement(tag);
+if (cls) node.className = cls;
+if (text != null) node.textContent = text;
+return node;
+}
+function toast(message) {
+var box = D.getElementById('toast');
+if (!box) { box = el('div', 'toast'); box.id = 'toast'; D.body.appendChild(box); }
+box.textContent = message;
+box.classList.add('is-on');
+clearTimeout(toast.__t);
+toast.__t = setTimeout(function () { box.classList.remove('is-on'); }, 3400);
+}
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function dayKey(offset) {
+var d = new Date();
+d.setDate(d.getDate() - (offset || 0));
+return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+/* ------------------------------------------------------------ pomodoro */
+var timer = { left: 25 * 60, run: false, id: 0 };
+var timerBox = null;
+var timerLabel = null;
+function renderTimer() {
+if (!timerLabel) return;
+timerLabel.textContent = pad(Math.floor(timer.left / 60)) + ':' + pad(timer.left % 60);
+if (timerBox) timerBox.classList.toggle('is-run', timer.run);
+}
+function tick() {
+timer.left -= 1;
+if (timer.left <= 0) {
+stopTimer();
+timer.left = 25 * 60;
+var today = dayKey(0);
+S.time[today] = (S.time[today] || 0) + 25 * 60;
+save(true);
+toast('خلصت 25 دقيقة مذاكرة · خد بريك 5 دقايق');
+}
+renderTimer();
+}
+function startTimer() {
+if (timer.run) return;
+timer.run = true;
+timer.id = setInterval(tick, 1000);
+renderTimer();
+}
+function stopTimer() {
+timer.run = false;
+clearInterval(timer.id);
+renderTimer();
+}
+function buildTimer() {
+timerBox = el('div', 'pomo');
+timerBox.innerHTML =
+'<div class="pomo-row">' +
+'<span class="pomo-label">مؤقت مذاكرة</span>' +
+'<b class="pomo-time">25:00</b>' +
+'</div>' +
+'<div class="pomo-row">' +
+'<button type="button" class="pomo-btn" data-act="start">ابدأ</button>' +
+'<button type="button" class="pomo-btn" data-act="stop">وقف</button>' +
+'<button type="button" class="pomo-btn" data-act="reset">من الأول</button>' +
+'</div>';
+D.body.appendChild(timerBox);
+timerLabel = timerBox.querySelector('.pomo-time');
+timerBox.addEventListener('click', function (event) {
+var btn = event.target.closest('[data-act]');
+if (!btn) return;
+var act = btn.getAttribute('data-act');
+if (act === 'start') startTimer();
+else if (act === 'stop') stopTimer();
+else { stopTimer(); timer.left = 25 * 60; renderTimer(); }
+});
+renderTimer();
+}
+/* ------------------------------------------------------- section queue */
+var queueSection = null;
+function videosIn(sectionKey) {
+var section = D.getElementById('s-' + sectionKey);
+if (!section) return [];
+return Array.prototype.slice.call(section.querySelectorAll('.card'))
+.filter(function (card) { return !!card.querySelector('.player[data-src]'); });
+}
+function openCard(card, at, play) {
+var holder = card.querySelector('.player');
+if (!holder) return;
+var launch = holder.querySelector('.launch');
+if (launch) launch.click();
+var video = holder.querySelector('video');
+if (!video) return;
+card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+var start = function () {
+if (at != null) { try { video.currentTime = at; } catch (e) {} }
+if (play) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+};
+if (video.readyState >= 1) start();
+else video.addEventListener('loadedmetadata', start, { once: true });
+}
+D.addEventListener('player:ready', function (event) {
+var video = event.detail.video;
+var card = event.detail.card;
+if (!video || !card) return;
+video.addEventListener('ended', function () {
+var section = card.closest('.section');
+if (!section || queueSection !== section.getAttribute('data-section')) return;
+var list = videosIn(queueSection);
+var next = list[list.indexOf(card) + 1];
+if (next) openCard(next, 0, true);
+else { queueSection = null; toast('خلصت القسم كله'); }
+});
+});
+Array.prototype.forEach.call(D.querySelectorAll('.section'), function (section) {
+var head = section.querySelector('.section-head');
+if (!head) return;
+var key = section.getAttribute('data-section');
+if (!videosIn(key).length) return;
+var tools = head.querySelector('.section-tools');
+if (!tools) { tools = el('div', 'section-tools'); head.appendChild(tools); }
+var btn = el('button', 'share-btn play-all', 'شغّل القسم');
+btn.type = 'button';
+btn.addEventListener('click', function () {
+var list = videosIn(key);
+if (!list.length) return;
+queueSection = key;
+toast('هيشتغل ' + list.length + ' فيديو ورا بعض');
+openCard(list[0], 0, true);
+});
+tools.insertBefore(btn, tools.firstChild);
+});
+/* --------------------------------------------------------- week chart */
+function weekChart() {
+var wrap = el('div', 'week-chart');
+var days = ['السبت', 'الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة'];
+var values = [];
+for (var i = 6; i >= 0; i--) values.push(Math.round((S.time[dayKey(i)] || 0) / 60));
+var max = Math.max.apply(null, values.concat([10]));
+var names = [];
+for (var j = 6; j >= 0; j--) {
+var d = new Date();
+d.setDate(d.getDate() - j);
+names.push(days[d.getDay()]);
+}
+values.forEach(function (v, i) {
+var col = el('div', 'week-col');
+var bar = el('div', 'week-bar');
+bar.style.height = Math.max(4, Math.round((v / max) * 76)) + 'px';
+if (v === 0) bar.classList.add('is-empty');
+var num = el('span', 'week-num', v ? String(v) : '');
+var name = el('span', 'week-day', names[i]);
+col.appendChild(num);
+col.appendChild(bar);
+col.appendChild(name);
+wrap.appendChild(col);
+});
+return wrap;
+}
+D.addEventListener('click', function (event) {
+var btn = event.target.closest ? event.target.closest('.quick-btn') : null;
+if (!btn || btn.textContent.indexOf('إحصائياتي') === -1) return;
+setTimeout(function () {
+var body = D.querySelector('.modal-body');
+if (!body || body.querySelector('.week-chart')) return;
+body.insertBefore(weekChart(), body.firstChild);
+}, 30);
+});
+/* ------------------------------------------------------------ buttons */
+var row = D.querySelector('.quick-row');
+if (row) {
+var btn = el('button', 'quick-btn pomo-open');
+btn.type = 'button';
+btn.innerHTML = '<span aria-hidden="true">⏱</span><span class="qi-label">مؤقت مذاكرة</span>';
+btn.addEventListener('click', function () {
+if (!timerBox) buildTimer();
+timerBox.classList.toggle('is-on');
+});
+row.appendChild(btn);
+}
+})();</script>
 </body>
 </html>

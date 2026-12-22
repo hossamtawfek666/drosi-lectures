@@ -128,6 +128,12 @@
         holder.appendChild(bar);
 
         video.addEventListener('dblclick', function () { openZoom(video, holder); });
+
+        // The study-feature layer (features.js) adds its own controls on this event.
+        holder.dispatchEvent(new CustomEvent('player:ready', {
+            bubbles: true,
+            detail: { video: video, card: holder.closest('.card') }
+        }));
     });
 
     // Enlarge one video over the page, with its own zoom controls and fullscreen.
