@@ -13,7 +13,7 @@ OUT = os.path.join(ROOT, "index.html")
 # PasteShare paste id per caption. Adding a video is one line here, then rebuild.
 PASTES = {
     "ماسبق دراسته 1": "clZJyvnbwwmZ",
-    "ماسبق دراسته 2": "C86p3QvV8Qev",
+    "ماسبق دراسته 2": "C86p3QyV8Qev",
     "محاضرة 1": "JDxwqpurCCsU",
     "المراجعة النهائية 5 - موضوعات": "A7ASJfhVe9Po",
     "المراجعة النهائية 5 - ايميل": "Klu79t30Ludi",
