@@ -13,6 +13,7 @@ OUT = os.path.join(ROOT, "index.html")
 # PasteShare paste id per caption. Adding a video is one line here, then rebuild.
 PASTES = {
     "ماسبق دراسته 1": "clZJyvnbwwmZ",
+    "ماسبق دراسته 2": "C86p3QvV8Qev",
     "محاضرة 1": "JDxwqpurCCsU",
     "المراجعة النهائية 5 - موضوعات": "A7ASJfhVe9Po",
     "المراجعة النهائية 5 - ايميل": "Klu79t30Ludi",
@@ -104,6 +105,7 @@ COVERS_DIR = os.path.join(ROOT, "assets", "covers")
 # so a poster can be in place before its video lands.
 COVERS = {
     "ماسبق دراسته 1": "poster-3",
+    "ماسبق دراسته 2": "poster-4",
     "محاضرة 1": "poster-6",
     "حصه 7": "poster-35",
     "حصه 2": "poster-10",
