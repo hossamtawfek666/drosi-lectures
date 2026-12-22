@@ -134,6 +134,15 @@
         var video = event.detail.video;
         var card = event.detail.card;
         if (!video || !card) return;
+
+        // The timer follows the video: it counts only while something is playing.
+        video.addEventListener('play', function () {
+            if (!timerBox) buildTimer();
+            timerBox.classList.add('is-on');
+            startTimer();
+        });
+        video.addEventListener('pause', function () { stopTimer(); });
+        video.addEventListener('ended', function () { stopTimer(); });
         video.addEventListener('ended', function () {
             var section = card.closest('.section');
             if (!section || queueSection !== section.getAttribute('data-section')) return;

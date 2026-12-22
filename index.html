@@ -942,6 +942,13 @@ noteBtn.classList.toggle('is-on', !box.hidden);
 if (!box.hidden) area.focus();
 });
 actions.appendChild(noteBtn);
+var shareBtn = el('button', 'icon-btn share-card', '↗ شارك');
+shareBtn.type = 'button';
+shareBtn.title = 'شارك المحاضرة';
+shareBtn.addEventListener('click', function () {
+doShare(key + ' · مكتبة الكورس', card.id);
+});
+actions.appendChild(shareBtn);
 });
 /* ---------------------------------------------------------------- share */
 function shareUrl(anchor) {
@@ -1202,6 +1209,9 @@ quickRow.appendChild(accentBtn);
 }
 buildButtons();
 applyAccent();
+if (location.hash === '#exam') {
+setTimeout(function () { openModal('قبل الامتحان', examBody); }, 60);
+}
 })();
 /* ==========================================================================
 Reader: a lecture's PDF beside its video, with pinch/drag zoom on the page.
@@ -1565,6 +1575,13 @@ D.addEventListener('player:ready', function (event) {
 var video = event.detail.video;
 var card = event.detail.card;
 if (!video || !card) return;
+video.addEventListener('play', function () {
+if (!timerBox) buildTimer();
+timerBox.classList.add('is-on');
+startTimer();
+});
+video.addEventListener('pause', function () { stopTimer(); });
+video.addEventListener('ended', function () { stopTimer(); });
 video.addEventListener('ended', function () {
 var section = card.closest('.section');
 if (!section || queueSection !== section.getAttribute('data-section')) return;

@@ -114,6 +114,14 @@
             if (!box.hidden) area.focus();
         });
         actions.appendChild(noteBtn);
+
+        var shareBtn = el('button', 'icon-btn share-card', '↗ شارك');
+        shareBtn.type = 'button';
+        shareBtn.title = 'شارك المحاضرة';
+        shareBtn.addEventListener('click', function () {
+            doShare(key + ' · مكتبة الكورس', card.id);
+        });
+        actions.appendChild(shareBtn);
     });
 
     /* ---------------------------------------------------------------- share */
@@ -406,4 +414,8 @@
 
     buildButtons();
     applyAccent();
+
+    if (location.hash === '#exam') {
+        setTimeout(function () { openModal('قبل الامتحان', examBody); }, 60);
+    }
 })();
